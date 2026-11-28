@@ -627,7 +627,7 @@ const DEFAULT = (theme = 'christmas') => {
   return {
     title: 'Jeoparty', theme: THEMES[theme] ? theme : 'christmas', mode: 'teams',
     teams: t.teams.map(name => ({ name })), solo: [], cols: 6, rows: 5, base: 100,
-    rules: { order: 'buzz', wrongCost: false, timeoutCost: false, retry: false, answerSecs: 10, autoOpen: false },
+    rules: { order: 'buzz', wrongCost: false, timeoutCost: false, retry: false, negative: true, answerSecs: 10, autoOpen: false },
     cats: Array.from({ length: MAXC }, (_, i) => ({ name: t.sample[i] ? t.sample[i][0] : '', clues: Array.from({ length: MAXR }, (_, j) => {
       const s = t.sample[i] && t.sample[i][1][j]; return { ...blankClue(), q: s ? s[0] : '', a: s ? s[1] : '' }; }) })),
     sur: { mode: 'random', count: 5, types: { double: true, triple: true, steal: true, potato: true } },
@@ -640,7 +640,7 @@ function normalize(s) {
   c.title = String(c.title || d.title).slice(0, 60);
   c.mode = c.mode === 'solo' ? 'solo' : 'teams';
   const r = { ...d.rules, ...(s.rules || {}) }; if (s.autoOpen && !s.rules) r.autoOpen = true;
-  c.rules = { order: r.order === 'turns' ? 'turns' : 'buzz', wrongCost: !!r.wrongCost, timeoutCost: !!r.timeoutCost, retry: !!r.retry, answerSecs: clamp(Math.round(+r.answerSecs) || 0, 0, 120), autoOpen: !!r.autoOpen };
+  c.rules = { order: r.order === 'turns' ? 'turns' : 'buzz', wrongCost: !!r.wrongCost, timeoutCost: !!r.timeoutCost, retry: !!r.retry, negative: r.negative !== false, answerSecs: clamp(Math.round(+r.answerSecs) || 0, 0, 120), autoOpen: !!r.autoOpen };
   c.sur = { ...d.sur, ...(s.sur || {}) }; c.sur.types = Object.fromEntries(SUR_KEYS.map(k => [k, ((s.sur || {}).types || {})[k] !== false]));
   if (!['random', 'manual', 'off'].includes(c.sur.mode)) c.sur.mode = 'random';
   c.sur.count = clamp(+c.sur.count || 0, 1, 16);
@@ -669,6 +669,7 @@ function rulesText(cfg) {
   out.push(R.answerSecs ? `You get ${R.answerSecs} seconds to answer. Running out of time ${R.timeoutCost ? 'costs you the question’s points' : 'costs nothing'}.` : 'There is no time limit on answers.');
   out.push(R.wrongCost ? 'A wrong answer costs you the question’s points.' : 'Wrong answers cost nothing.');
   out.push(R.retry ? `After a miss, your ${who} can try the same question again.` : `One try per question: miss it and your ${who} sits out until the next one.`);
+  out.push(R.negative ? 'Scores can drop below zero.' : 'Scores never drop below zero.');
   if (cfg.sur.mode !== 'off') out.push(`Some ${t.tiles} hide a surprise: ${list(SUR_KEYS.filter(k => cfg.sur.mode === 'manual' || cfg.sur.types[k]).map(k => t.sur[k][0].toLowerCase()))}.`);
   if (finalOn(cfg)) out.push('The game ends with one final question that everyone bets on.');
   return out;
@@ -709,6 +710,8 @@ function startHost() {
   const eligible = s => g.clue && !g.clue.locked.includes(s.id);
   const nextSide = id => { const i = g.sides.findIndex(s => s.id === id); return g.sides.length ? g.sides[(i + 1) % g.sides.length].id : null; };
   const turnStart = c => g.cfg.rules.order === 'turns' && !c.steal && !!side(c.turn);
+  /* Take points off a score. With "scores can go negative" off, a score stops at zero; returns what was really taken. */
+  const lose = (s, n) => { const before = s.score; s.score = g.cfg.rules.negative ? before - n : Math.min(before, Math.max(0, before - n)); return before - s.score; };
   const wagerOf = id => side(id) ? clamp(((g.final.wagers[id] || {}).amt) || 0, 0, finalMax(side(id))) : 0;
 
   /* --- sound --- */
@@ -855,7 +858,7 @@ function startHost() {
   function miss(kind) {
     const c = g.clue, R = g.cfg.rules, s = side(c.buzzed), forced = c.forced === s.id;
     const cost = forced || (kind === 'wrong' ? R.wrongCost : R.timeoutCost) ? c.value : 0;   // penalties never get doubled or tripled
-    s.score -= cost; c.miss = { name: s.name, kind, cost };
+    c.miss = { name: s.name, kind, cost: lose(s, cost) };
     if (!R.retry) c.locked.push(s.id);
     Object.assign(c, { forced: null, buzzed: null, who: '', deadline: 0, timeUp: false, steal: true, free: false });
     g.seq++; c.seq = g.seq;
@@ -913,7 +916,7 @@ function startHost() {
     target(d) {
       const c = g.clue; if (!c || c.stage !== 'target') return;
       snap(); const w = side(c.won), t = side(d.id);
-      if (w && t && t.id !== w.id) { t.score -= c.value; w.score += c.value; c.result = `${w.name} took ${fmt(c.value)} from ${t.name}.`; sfx.surprise(); }
+      if (w && t && t.id !== w.id) { const took = lose(t, c.value); w.score += took; c.result = took ? `${w.name} took ${fmt(took)} from ${t.name}.` : `${t.name} had nothing to take.`; sfx.surprise(); }
       c.stage = 'revealed'; commit();
     },
     revealNow() { const c = g.clue; if (!c || !['read', 'open', 'toss'].includes(c.stage)) return; snap(); c.stage = 'revealed'; commit(); },
@@ -942,7 +945,7 @@ function startHost() {
       while (f.idx < f.order.length && !side(f.order[f.idx])) f.idx++;
       if (f.idx >= f.order.length) return commit();
       snap(); const id = f.order[f.idx], ok = d.ok === '1' || d.ok === true, w = wagerOf(id);
-      side(id).score += ok ? w : -w; f.judged[id] = ok; f.idx++;
+      if (ok) side(id).score += w; else (f.lost = f.lost || {})[id] = lose(side(id), w); f.judged[id] = ok; f.idx++;
       if (ok) sfx.right(); else { sfx.wrong(); setTimeout(sfx.thud, 380); splat(); }
       commit();
     },
@@ -1239,15 +1242,17 @@ function startHost() {
       </section>
       <section>
         <h2>House rules</h2>
-        <p class="hint">Four questions decide how your game plays. The box underneath spells out the result, and the lobby shows it to the players.</p>
+        <p class="hint">Five questions decide how your game plays. The box underneath spells out the result, and the lobby shows it to the players.</p>
         <div class="rule r1"><b>Who gets to answer?</b>${seg('rule', R.order, [['buzz', 'First to buzz'], ['turns', `${c.mode === 'teams' ? 'Teams' : 'Players'} take turns`]], ' data-k="order"')}
           <small>${R.order === 'turns' ? `Each ${who} in turn picks a ${T.tile} and answers it. After a miss you decide when to open the buzzers so the others can steal.` : `Everyone races to buzz in. Whoever answers right picks the next ${T.tile}.`}</small></div>
         <div class="rule"><b>Do wrong answers lose points?</b>${yn('wrongCost')}
-          <small>${R.wrongCost ? 'A wrong answer takes the question’s points off the score. Scores can go below zero.' : 'A wrong answer costs nothing.'}</small></div>
+          <small>${R.wrongCost ? 'A wrong answer takes the question’s points off the score.' : 'A wrong answer costs nothing.'}</small></div>
         <div class="rule"><b>Does running out of time lose points?</b>${yn('timeoutCost', !R.answerSecs)}
           <small>${!R.answerSecs ? 'Set a time limit below to use this rule.' : R.timeoutCost ? 'Running out of time takes the question’s points off the score.' : 'Running out of time counts as a miss but costs nothing.'}</small></div>
         <div class="rule"><b>Can a ${who} try again after a miss?</b>${yn('retry')}
           <small>${R.retry ? `A ${who} that misses can buzz back in on the same question.` : `One try per question. A ${who} that misses sits out until the next question.`}</small></div>
+        <div class="rule"><b>Can scores go below zero?</b>${yn('negative')}
+          <small>${R.negative ? 'Penalties, steals and a lost final bet can push a score into the negatives.' : 'Scores stop at zero. A penalty, a steal or a lost final bet only takes what is there.'}</small></div>
         <div class="opts">
           <label>Time to answer ${sel('rules.answerSecs', R.answerSecs, [[0, 'No limit'], [5, '5 seconds'], [10, '10 seconds'], [15, '15 seconds'], [20, '20 seconds'], [30, '30 seconds'], [45, '45 seconds'], [60, '60 seconds']])}</label>
           ${R.order === 'buzz' ? `<label>Buzzers open <select data-bind="c:rules.autoOpen" data-re><option value=""${R.autoOpen ? '' : ' selected'}>when I finish reading</option><option value="1"${R.autoOpen ? ' selected' : ''}>as soon as the question shows</option></select></label>` : ''}
@@ -1410,7 +1415,7 @@ function startHost() {
       <div class="frows${two}">${f.order.map((id, i) => { const s = side(id); if (!s) return ''; const shown = i <= f.idx, done = i < f.idx, w = wagerOf(id), a = f.answers[id];
         return `<div class="frow${i === f.idx ? ' cur' : ''}" style="--c:${s.color}"><span>${esc(s.name)}</span>
           <span class="ans">${shown ? (a ? '“' + esc(a.text) + '”' : 'answers out loud') : ''}</span>
-          <span class="res ${done ? (f.judged[id] ? 'up' : 'down') : ''}">${done ? (f.judged[id] ? '+' : '−') + fmt(w) : shown ? 'bet ' + fmt(w) : ''}</span></div>`; }).join('')}</div>`;
+          <span class="res ${done ? (f.judged[id] ? 'up' : 'down') : ''}">${done ? (f.judged[id] ? '+' + fmt(w) : '−' + fmt((f.lost || {})[id] ?? w)) : shown ? 'bet ' + fmt(w) : ''}</span></div>`; }).join('')}</div>`;
     return `<div class="clue"><div class="card"><div class="cardtop"><span>Final question: ${esc(cfg.final.cat)}</span><span class="tag">${TH().icon}</span></div>
       <div class="cardmid${hasM ? ' hasmedia' : ''}">${mid}</div><div class="cardbot">${acts()}</div></div></div>`;
   }

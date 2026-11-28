@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jeoparty</title>
-<meta name="description" content="A Christmas quiz-board party game with phone buzzers, hidden surprises, and team or solo play.">
+<meta name="description" content="A holiday quiz-board party game with phone buzzers, hidden surprises, and team or solo play.">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,11 +34,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}
-kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rgba(0,0,0,.18);margin-left:.5em}
+kbd{font:600 .62em var(--body);padding:.12em .5em;border-radius:5px;background:rgba(0,0,0,.16);margin-left:.6em;vertical-align:middle}
 
-/* buttons */
 .btn{border:0;border-radius:10px;padding:.6em 1.1em;font-weight:700;background:var(--snow);color:var(--ink);
-  box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .06s,box-shadow .06s}
+  box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .06s,box-shadow .06s;text-decoration:none;display:inline-block}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .btn.primary{background:var(--gold)}
 .btn.good{background:#2FA873;color:#04251a}
@@ -48,7 +47,6 @@ kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rg
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .link{background:none;border:0;padding:0;text-decoration:underline;color:inherit;font-weight:600}
 
-/* gift-tag shape used for points */
 .tag{display:inline-block;font-family:var(--display);background:var(--snow);color:var(--ink);padding:.12em .5em .12em .95em;
   clip-path:polygon(.55em 0,100% 0,100% 100%,.55em 100%,0 50%);position:relative;line-height:1.15}
 .tag::before{content:"";position:absolute;left:.42em;top:50%;width:.2em;height:.2em;margin-top:-.1em;border-radius:50%;background:var(--pine-800)}
@@ -61,8 +59,11 @@ kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rg
 .p3{--pc:#5FA8CA;--paper:radial-gradient(circle,#fff 0 3px,transparent 3.6px) 0 0/26px 26px,radial-gradient(circle,#fff 0 1.8px,transparent 2.4px) 13px 13px/26px 26px,#5FA8CA}
 .p4{--pc:#9E1C2A;--paper:repeating-linear-gradient(0deg,rgba(10,42,33,.6) 0 10px,transparent 10px 30px),repeating-linear-gradient(90deg,rgba(10,42,33,.6) 0 10px,transparent 10px 30px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(235,190,77,.85) 19px 21px,transparent 21px 30px),#9E1C2A}
 .p5{--pc:#22366B;--paper:radial-gradient(circle,#F3D27A 0 1.9px,transparent 2.4px) 0 0/30px 30px,radial-gradient(circle,#F3D27A 0 1.2px,transparent 1.7px) 15px 12px/30px 30px,#22366B}
+.p6{--pc:#B9CCD0;--paper:repeating-linear-gradient(45deg,#C9D9DB 0 16px,#1C7A57 16px 19px,#C9D9DB 19px 24px,#C22A37 24px 27px);
+  --ribbon:linear-gradient(90deg,#8C1622,#C22A37 30%,#E0535F 50%,#C22A37 70%,#8C1622)}
+.p7{--pc:#5B2A6E;--paper:radial-gradient(circle,#EBBE4D 0 2.2px,transparent 2.7px) 0 0/28px 28px,repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 2px,transparent 2px 14px),#5B2A6E}
 
-/* ---------- Thanksgiving theme: autumn palette, tablecloth patterns, falling leaves ---------- */
+/* Thanksgiving theme */
 :root[data-theme=thanksgiving]{
   --pine-900:#26140D; --pine-800:#351D12; --pine-700:#4E2C1B; --pine-500:#9A5426;
   --berry:#B8322F; --berry-d:#7F1D1E; --gold:#F2A93B; --gold-d:#B46A1C;
@@ -78,16 +79,21 @@ kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rg
 [data-theme=thanksgiving] .p3{--pc:#9E2A3A;--paper:radial-gradient(circle,#F2A93B 0 2.4px,transparent 2.9px) 0 0/26px 26px,radial-gradient(circle,#F2A93B 0 1.5px,transparent 2px) 13px 13px/26px 26px,#9E2A3A}
 [data-theme=thanksgiving] .p4{--pc:#8A552F;--paper:repeating-linear-gradient(0deg,rgba(38,20,13,.5) 0 10px,transparent 10px 30px),repeating-linear-gradient(90deg,rgba(38,20,13,.5) 0 10px,transparent 10px 30px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(242,169,59,.85) 19px 21px,transparent 21px 30px),#8A552F}
 [data-theme=thanksgiving] .p5{--pc:#4B2A45;--paper:repeating-linear-gradient(135deg,#4B2A45 0 16px,#E9D2A0 16px 18px)}
+[data-theme=thanksgiving] .p6{--pc:#2F5D50;--paper:repeating-linear-gradient(90deg,#2F5D50 0 18px,#E9D2A0 18px 20px);
+  --ribbon:linear-gradient(90deg,#A8824C,#E9D2A0 30%,#F7E9C8 50%,#E9D2A0 70%,#A8824C)}
+[data-theme=thanksgiving] .p7{--pc:#C9A66B;--paper:radial-gradient(circle,#7A4A2A 0 2.4px,transparent 2.9px) 0 0/24px 24px,#C9A66B;
+  --ribbon:linear-gradient(90deg,#7F1D1E,#B8322F 30%,#D9585A 50%,#B8322F 70%,#7F1D1E)}
 [data-theme=thanksgiving] .flake{border-radius:80% 0 80% 0;background:var(--gold);opacity:.9;width:calc(var(--s)*2.4);height:calc(var(--s)*2.4)}
 [data-theme=thanksgiving] .flake:nth-child(3n){background:#D9692A}
 [data-theme=thanksgiving] .flake:nth-child(3n+1){background:#B8322F}
 
 /* ---------- setup ---------- */
-.setup{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,40px) 16px 80px}
+.setup{max-width:1160px;margin:0 auto;padding:clamp(16px,3vw,40px) 16px 80px}
 .mast{display:grid;gap:14px;margin-bottom:26px}
 .mast .titlein{font-family:var(--display);font-size:clamp(34px,6.4vw,76px);color:var(--gold);background:transparent;border:0;
   border-bottom:2px dashed rgba(235,190,77,.35);width:100%;padding:0 0 .05em;line-height:1.05;text-shadow:0 4px 0 rgba(0,0,0,.28)}
 .mast p{margin:0;max-width:62ch;color:var(--soft);font-size:1.05rem}
+.editing{background:var(--gold);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}
 .joinbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600}
 .joinbox input{width:6.2em;text-transform:uppercase;letter-spacing:.2em;text-align:center}
 .sheet{background:var(--snow);color:var(--ink);border-radius:14px;padding:clamp(16px,2.6vw,34px);box-shadow:0 10px 0 rgba(0,0,0,.25)}
@@ -104,6 +110,7 @@ kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rg
 .seg{display:inline-flex;background:var(--snow-d);border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;border-radius:7px;padding:.45em .95em;font-weight:700;color:var(--ink)}
 .seg button.on{background:var(--pine-700);color:var(--snow)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
 .names .nm{display:flex;gap:6px;align-items:center}
@@ -113,11 +120,19 @@ kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rg
 .x:hover{color:var(--berry)}
 .opts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;align-items:end}
 .opts label,.field{display:grid;gap:4px;font-weight:600;font-size:.95rem}
-.egrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(124px,1fr));gap:6px;overflow-x:auto;padding-bottom:6px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--snow-d)}
+.rule.r1{border-top:0;padding-top:4px}
+.rule b{font-size:1.08rem}
+.rule small{grid-column:1/-1;color:var(--mute);font-size:.93rem}
+.summary{background:var(--pine-700);color:var(--snow);border-radius:12px;padding:14px 18px;margin-top:10px}
+.summary b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--gold)}
+.summary ul{margin:6px 0 0;padding-left:1.2em}
+.egrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(118px,1fr));gap:6px;overflow-x:auto;padding-bottom:6px}
 .egrid .ecat{font-weight:700;border-top:8px solid var(--pc);min-width:0;width:100%}
-.ecell{display:grid;gap:2px;text-align:left;border:2px solid #cfc4ab;background:#fff;border-radius:8px;padding:6px 8px;min-height:64px;align-content:start;color:var(--ink)}
+.ecell{display:grid;gap:2px;text-align:left;border:2px solid #cfc4ab;background:#fff;border-radius:8px;padding:6px 8px;min-height:60px;align-content:start;color:var(--ink)}
 .ecell:hover{border-color:var(--pine-500)}
 .ecell b{font-family:var(--display);font-weight:400;display:flex;justify-content:space-between;gap:6px}
+.ecell b i{font-style:normal;font-family:var(--body);font-size:.85em}
 .ecell span{font-size:.82rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ecell.blank{background:transparent;border-style:dashed}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 22px;margin:14px 0 0;padding:0;list-style:none}
@@ -129,18 +144,22 @@ kbd{font:600 .7em var(--body);padding:.1em .45em;border-radius:5px;background:rg
 .startbar .btn{font-size:1.2rem;padding:.7em 1.4em}
 .warn{color:var(--berry-d);font-weight:600}
 
-dialog{border:0;border-radius:14px;padding:0;background:var(--snow);color:var(--ink);width:min(560px,calc(100vw - 24px));box-shadow:0 14px 0 rgba(0,0,0,.3)}
+dialog{border:0;border-radius:14px;padding:0;background:var(--snow);color:var(--ink);width:min(600px,calc(100vw - 24px));box-shadow:0 14px 0 rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(5,22,17,.72)}
-.dl{display:grid;gap:14px;padding:22px}
+.dl{display:grid;gap:12px;padding:22px;max-height:calc(100vh - 40px);overflow:auto}
 .dl h3{font-size:1.5rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dl textarea,.dl input[type=text],.dl select{width:100%}
 .dl .row{justify-content:space-between}
 .dl p{margin:0;color:var(--mute)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+.mchip{display:inline-flex;gap:8px;align-items:center;background:var(--snow-d);border-radius:8px;padding:4px 4px 4px 8px;font-weight:600;max-width:100%}
+.mchip img{width:38px;height:38px;object-fit:cover;border-radius:5px}
+.mchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16em}
 .qr{background:#fff;border-radius:12px;padding:10px;line-height:0}
 .qr svg{width:100%;height:auto;display:block}
 
 /* ---------- game (TV) ---------- */
-.game{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(6px,1.2vh,14px);padding:clamp(8px,1.4vh,18px) clamp(10px,1.6vw,26px)}
+.game{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(6px,1.2vh,14px);padding:clamp(8px,1.4vh,18px) clamp(10px,1.6vw,26px)}
 .top{display:flex;align-items:center;gap:16px;justify-content:space-between}
 .brand{font-family:var(--display);color:var(--gold);font-size:clamp(20px,2.6vw,42px);text-shadow:0 3px 0 rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .joinhint{font-weight:600;font-size:clamp(12px,1.25vw,20px);color:var(--soft);text-align:center}
@@ -151,24 +170,27 @@ dialog::backdrop{background:rgba(5,22,17,.72)}
 .conn.on i{background:#4BE39B}.conn.off i{background:var(--berry)}
 .stage{min-height:0;position:relative}
 
-.board{height:100%;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:minmax(0,auto) repeat(var(--rows),minmax(0,1fr));gap:clamp(5px,.9vw,14px)}
+.board{height:100%;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:minmax(0,auto) repeat(var(--rows),minmax(0,1fr));gap:clamp(4px,calc(5vw / var(--cols)),14px)}
 .cat{background:var(--snow);color:var(--ink);font-weight:800;text-align:center;display:grid;place-items:center;
-  padding:1.15em .5em .5em;font-size:clamp(11px,1.45vw,26px);line-height:1.1;text-wrap:balance;overflow:hidden;
-  clip-path:polygon(0 22%,14% 0,86% 0,100% 22%,100% 100%,0 100%);position:relative;min-height:3.4em}
+  padding:1.15em .4em .45em;font-size:clamp(10px,calc(8.6vw / var(--cols)),26px);line-height:1.1;text-wrap:balance;overflow:hidden;
+  clip-path:polygon(0 22%,14% 0,86% 0,100% 22%,100% 100%,0 100%);position:relative;min-height:3.2em}
 .cat::before{content:"";position:absolute;top:.4em;left:50%;width:.5em;height:.5em;margin-left:-.25em;border-radius:50%;background:var(--pine-800)}
 .board .cat:nth-child(odd){transform:rotate(-1.2deg)}.board .cat:nth-child(even){transform:rotate(1deg)}
 .gift{position:relative;border:0;border-radius:8px;background:var(--paper);overflow:hidden;display:grid;place-items:center;padding:0;
   box-shadow:inset 0 -7px 0 rgba(0,0,0,.2),inset 0 0 0 2px rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.3);transition:transform .12s}
 .gift::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:13%;transform:translateX(-50%);background:var(--ribbon);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 .gift::after{content:"";position:absolute;left:0;right:0;top:50%;height:19%;transform:translateY(-50%);background:var(--ribbon);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
-.gift .tag{z-index:1;font-size:clamp(16px,3.2vw,60px);box-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.gift .tag{z-index:1;font-size:clamp(13px,min(calc(20vw / var(--cols)),calc(34vh / var(--rows))),64px);filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
 .gift:hover{transform:translateY(-3px) rotate(-.6deg)}
 .gift:hover .tag{transform:rotate(-4deg)}
 .gift.used,.gift.none{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,248,234,.14);cursor:default;transform:none}
 .gift.used::before,.gift.used::after,.gift.none::before,.gift.none::after{display:none}
 .gift.used i{width:clamp(8px,1.1vw,16px);aspect-ratio:1;border-radius:50%;background:var(--c,transparent);opacity:.85}
+.boardwrap{height:100%;position:relative}
+.boardend{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center}
+.boardend h2{font-size:clamp(26px,4vw,64px);color:var(--gold)}
 
-.scores{display:flex;gap:clamp(6px,.9vw,14px);justify-content:center;flex-wrap:wrap}
+.scores{display:flex;gap:clamp(6px,.9vw,14px);justify-content:center;flex-wrap:wrap;padding-top:.5em}
 .chip{border:0;display:flex;align-items:center;gap:.55em;background:var(--pine-700);color:var(--snow);border-radius:999px;
   padding:.35em .9em .35em .4em;font-size:clamp(13px,1.5vw,26px);font-weight:700;position:relative;box-shadow:inset 0 0 0 2px rgba(255,248,234,.1);max-width:100%}
 .chip .bauble{width:1.5em;height:1.5em;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),transparent 34%),var(--c);flex:none}
@@ -178,34 +200,49 @@ dialog::backdrop{background:rgba(5,22,17,.72)}
 .chip.buzzed{background:var(--c);color:#10231c;box-shadow:0 0 0 4px var(--snow)}
 .chip.buzzed .sc{color:#10231c}.chip.buzzed .bauble{background:#fff}
 .chip.out{opacity:.4}
-.chip.can{box-shadow:inset 0 0 0 3px var(--c)}
-.scores.many .chip{font-size:clamp(11px,1.05vw,18px)}
+.scores.many .chip{font-size:clamp(13px,1.25vw,20px)}
 
-.hostbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:44px;font-size:clamp(13px,1.1vw,17px)}
-.hostbar .sp{flex:1}
-.hostbar .note{color:var(--soft2);font-weight:500}
+/* big host buttons that live on the cards */
+.acts{display:flex;gap:clamp(8px,1vw,16px);justify-content:center;flex-wrap:wrap;align-items:center}
+.acts .btn{font-size:clamp(16px,1.9vw,32px);padding:.5em 1.1em;border-radius:14px;box-shadow:0 5px 0 rgba(27,43,37,.38);background:#fff}
+.acts .btn.primary{background:var(--gold)}
+.acts .btn.good{background:#2FA873}
+.acts .btn.bad{background:var(--berry)}
+.acts .btn.ghost{background:transparent;box-shadow:inset 0 0 0 3px currentColor}
+.acts .btn.side{background:var(--c);color:#10231c}
+.acts .lbl{flex-basis:100%;text-align:center;font-weight:800;font-size:clamp(14px,1.5vw,26px);color:var(--mute)}
+.acts.many .btn{font-size:clamp(13px,1.25vw,22px)}
+.onpine .acts .lbl{color:var(--soft)}
+.onpine .acts .btn.ghost{color:var(--snow)}
 
-/* clue card */
+/* question card */
 .clue{height:100%;position:relative;overflow:hidden;border-radius:16px}
 .card{height:100%;background:var(--snow);color:var(--ink);border-radius:16px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
-  padding:clamp(14px,2.4vw,40px);box-shadow:inset 0 0 0 6px var(--snow),inset 0 0 0 9px var(--gold-d);gap:10px}
+  padding:clamp(14px,2.2vw,36px);box-shadow:inset 0 0 0 6px var(--snow),inset 0 0 0 9px var(--gold-d);gap:clamp(6px,1.2vh,14px)}
 .cardtop{display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:800;font-size:clamp(15px,2vw,34px)}
 .cardtop .tag{background:var(--pine-700);color:var(--snow);font-size:1.15em}.cardtop .tag::before{background:var(--snow)}
-.cardmid{display:grid;place-content:center;justify-items:center;text-align:center;gap:clamp(8px,2vh,26px);min-height:0;overflow:auto}
-.q{margin:0;font-weight:700;font-size:clamp(22px,4.4vw,80px);line-height:1.14;text-wrap:balance;max-width:24ch}
-.q.long{font-size:clamp(18px,3.1vw,54px);max-width:34ch}
-.a{margin:0;font-family:var(--display);font-size:clamp(22px,3.8vw,68px);color:var(--berry-d);line-height:1.1;text-wrap:balance}
+.cardmid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(6px,1.6vh,22px);min-height:0;overflow:hidden}
+.cardbot{display:grid;gap:clamp(8px,1.4vh,16px)}
+.q{margin:0;font-weight:700;font-size:clamp(22px,4.2vw,76px);line-height:1.14;text-wrap:balance;max-width:26ch}
+.q.long{font-size:clamp(18px,3vw,52px);max-width:36ch}
+.hasmedia .q{font-size:clamp(18px,2.8vw,48px);max-width:40ch}
+.a{margin:0;font-family:var(--display);font-size:clamp(22px,3.6vw,64px);color:var(--berry-d);line-height:1.1;text-wrap:balance}
 .a small{display:block;font:700 .34em var(--body);color:var(--mute);margin-bottom:.3em}
-.supline{font-weight:700;font-size:clamp(13px,1.6vw,28px);background:var(--pine-700);color:var(--snow);border-radius:10px;padding:.35em .8em;max-width:60ch}
-.supline.naughty{background:var(--berry-d)}
-.supbig{font-size:clamp(50px,11vw,190px);line-height:1}
+.hintline{margin:0;font-weight:600;font-size:clamp(15px,2vw,34px);color:var(--pine-500);font-style:italic}
+.mslot{flex:1 1 0;min-height:42%;width:100%;position:relative}
+.mslot img,.mslot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mslot.audio{flex:0 0 auto;min-height:0}
+.mslot.audio audio{width:min(560px,90%);display:block;margin:0 auto}
+.supline{font-weight:700;font-size:clamp(13px,1.5vw,26px);background:var(--pine-700);color:var(--snow);border-radius:10px;padding:.3em .8em;max-width:64ch}
+.supbig{font-size:clamp(50px,10vw,170px);line-height:1}
 .supname{font-family:var(--display);font-size:clamp(30px,6vw,110px);line-height:1;color:var(--pine-700)}
-.supname.naughty{color:var(--berry-d)}
-.supnote{font-size:clamp(17px,2.5vw,44px);font-weight:700;max-width:26ch;margin:0;text-wrap:balance}
-.status{text-align:center;font-weight:800;font-size:clamp(15px,2.1vw,38px);min-height:1.5em;display:flex;gap:.5em;justify-content:center;align-items:center;flex-wrap:wrap}
+.supnote{font-size:clamp(17px,2.4vw,42px);font-weight:700;max-width:30ch;margin:0;text-wrap:balance}
+.status{text-align:center;font-weight:800;font-size:clamp(15px,2vw,36px);min-height:1.4em;display:flex;gap:.5em;justify-content:center;align-items:center;flex-wrap:wrap}
 .status .who{background:var(--c);color:#10231c;border-radius:10px;padding:.1em .6em}
 .status .live{width:.6em;height:.6em;border-radius:50%;background:var(--berry);animation:pulse 1s infinite}
 .status .dim{color:var(--mute);font-weight:600}
+.clock{font-family:var(--display);font-weight:400;font-size:1.5em;line-height:1;color:var(--pine-700);background:var(--snow-d);border-radius:12px;padding:.1em .45em;min-width:2.2ch}
+.clock.up{background:var(--berry);color:#fff;animation:pulse .6s 3}
 .wrapL,.wrapR{position:absolute;top:0;bottom:0;width:50.5%;background:var(--paper);z-index:3;animation:unwrapL .6s .18s cubic-bezier(.6,0,.9,.4) forwards}
 .wrapL{left:0;border-right:clamp(10px,1.6vw,24px) solid transparent;border-image:var(--ribbon) 1}
 .wrapR{right:0;animation-name:unwrapR;border-left:clamp(10px,1.6vw,24px) solid transparent;border-image:var(--ribbon) 1}
@@ -213,51 +250,67 @@ dialog::backdrop{background:rgba(5,22,17,.72)}
 @keyframes unwrapR{to{transform:translateX(103%)}}
 @keyframes pulse{50%{opacity:.25}}
 
-/* lobby */
+/* a snowball (or a spoonful of mashed potato) for wrong answers */
+.splat{position:fixed;left:var(--x);top:var(--y);width:min(48vw,74vh);aspect-ratio:1;margin:calc(min(48vw,74vh) / -2) 0 0 calc(min(48vw,74vh) / -2);pointer-events:none;z-index:60}
+.splat .ball{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--s1) 62%,var(--s2));animation:throw .4s cubic-bezier(.35,0,.9,.55) forwards}
+.splat svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:splat 2.3s .38s forwards}
+@keyframes throw{0%{transform:translate(var(--fx),70vh) scale(.06)}92%{opacity:1}100%{transform:translate(0,0) scale(1.25);opacity:0}}
+@keyframes splat{0%{opacity:1;transform:scale(.35) rotate(var(--r))}7%{opacity:1;transform:scale(1.06) rotate(var(--r))}12%{transform:scale(1) rotate(var(--r))}70%{opacity:1;transform:translateY(4%) rotate(var(--r))}100%{opacity:0;transform:translateY(14%) rotate(var(--r))}}
+
 .lobby{height:100%;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;overflow:auto}
-.lobby .qr{width:min(38vh,34vw,420px)}
+.lobby .qr{width:min(38vh,32vw,420px)}
 .lobby h2{font-size:clamp(26px,4vw,64px);color:var(--gold);margin-bottom:.25em}
-.lobby .how{font-size:clamp(15px,1.7vw,28px);font-weight:600;margin:0 0 1em}
+.lobby .how{font-size:clamp(15px,1.7vw,28px);font-weight:600;margin:0 0 .8em}
 .lobby .how b{font-family:var(--display);font-weight:400;letter-spacing:.14em;color:var(--gold);font-size:1.35em}
+.lobby .acts{justify-content:flex-start;margin:0 0 1.1em}
+.lobby .tip{color:var(--soft);margin:0 0 1em;max-width:70ch;font-size:clamp(13px,1.15vw,19px)}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:10px;font-size:clamp(14px,1.3vw,22px)}
 .roster>div{background:var(--pine-700);border-radius:12px;padding:10px 12px;border-left:8px solid var(--c)}
 .roster h4{margin:0 0 4px;font-size:1.15em}
 .roster span{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--soft)}
 .roster em{color:var(--soft3);font-style:normal}
 .roster .x{color:var(--soft3);font-size:1rem}
+.houserules{margin:1.1em 0 0;color:var(--soft);font-size:clamp(13px,1.2vw,20px)}
+.houserules b{color:var(--gold);font-family:var(--display);font-weight:400;font-size:1.15em}
+.houserules ul{margin:.3em 0 0;padding-left:1.2em}
+.first{height:100%;display:grid;place-content:center;justify-items:center;gap:clamp(14px,3vh,34px);text-align:center}
+.first h2{font-size:clamp(32px,6vw,100px);color:var(--gold);text-shadow:0 5px 0 rgba(0,0,0,.3)}
 
-/* final + winners */
-.final{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
-.final .card{grid-template-rows:auto minmax(0,1fr)}
 .frows{display:grid;gap:8px;width:min(900px,100%);font-size:clamp(14px,1.7vw,28px)}
-.frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6em;align-items:center;background:#fff;border-radius:10px;padding:.35em .7em;border-left:10px solid var(--c);text-align:left;font-weight:700}
+.frows.two{grid-template-columns:1fr 1fr;width:100%}
+.frows.three{grid-template-columns:1fr 1fr 1fr;width:100%}
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6em;align-items:center;background:#fff;border-radius:10px;padding:.3em .7em;border-left:10px solid var(--c);text-align:left;font-weight:700}
 .frow.cur{box-shadow:0 0 0 4px var(--gold)}
 .frow .ans{font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frow .res{font-family:var(--display);font-weight:400}
 .frow .res.up{color:var(--good)}.frow .res.down{color:var(--berry)}
 .frow input{width:6.5em;border:2px solid #cfc4ab;border-radius:8px;padding:.2em .4em;background:#fff;color:var(--ink);font-size:.8em}
 .timer{font-family:var(--display);font-size:clamp(30px,5vw,90px);color:var(--berry-d);line-height:1}
-.done{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:clamp(10px,2vh,24px);position:relative;overflow:hidden}
-.done h2{font-size:clamp(34px,7vw,120px);color:var(--gold);text-shadow:0 5px 0 rgba(0,0,0,.3);text-wrap:balance}
-.done ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:clamp(16px,2vw,32px);font-weight:700;min-width:min(520px,90vw)}
-.done li{display:flex;justify-content:space-between;gap:1.5em;background:var(--pine-700);border-radius:10px;padding:.35em .9em;border-left:10px solid var(--c)}
+.done{height:100%;display:grid;align-content:safe center;justify-items:center;text-align:center;gap:clamp(10px,2vh,24px);position:relative;overflow:auto}
+.done h2{font-size:clamp(30px,6vw,110px);color:var(--gold);text-shadow:0 5px 0 rgba(0,0,0,.3);text-wrap:balance}
+.done ol{list-style:none;margin:0;padding:0;display:grid;gap:6px 14px;font-size:clamp(13px,min(2vw,calc(44vh / var(--n))),32px);font-weight:700;min-width:min(520px,90vw)}
+.done ol.two{grid-template-columns:1fr 1fr;min-width:min(900px,94vw)}
+.done li{display:flex;justify-content:space-between;gap:1.5em;background:var(--pine-700);border-radius:10px;padding:.3em .9em;border-left:10px solid var(--c)}
 .done li b{font-family:var(--display);font-weight:400;color:var(--gold)}
+.flakes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .flake{position:absolute;top:-4vh;width:var(--s);height:var(--s);border-radius:50%;background:var(--snow);opacity:.8;left:var(--x);animation:fall var(--d) linear var(--w) infinite;pointer-events:none}
 @keyframes fall{to{transform:translate(var(--dx),108vh)}}
 
 /* ---------- phone ---------- */
-.phone{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:16px;max-width:540px;margin:0 auto;
+.phone{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding:14px;max-width:540px;margin:0 auto;
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pine-700);border-radius:14px;padding:10px 14px;border-left:10px solid var(--c)}
-.phead div{min-width:0}.phead strong{display:block;font-size:1.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--pine-700);border-radius:14px;padding:8px 14px;border-left:10px solid var(--c)}
+.phead div{min-width:0}.phead strong{display:block;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .phead small{color:var(--soft2)}
-.phead b{font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--gold)}
-.pmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
-.pmain h1{font-size:2.3rem;color:var(--gold)}
-.pmain p{margin:0;font-size:1.1rem;max-width:30ch}
-.pq{background:var(--snow);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;width:100%}
+.phead b{font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--gold)}
+.pmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:0}
+.pmain h1{font-size:2.2rem;color:var(--gold)}
+.pmain p{margin:0;font-size:1.05rem;max-width:30ch}
+.pclock{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--gold);min-height:1em}
+.pq{background:var(--snow);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;width:100%;max-height:26vh;overflow:auto;font-size:.98rem}
 .pq small{display:block;color:var(--mute);font-weight:600}
-.buzz{width:min(72vw,44vh);aspect-ratio:1;border-radius:50%;border:0;font-family:var(--display);font-size:clamp(28px,10vw,58px);
+.pq i{display:block;font-weight:600;color:var(--pine-500)}
+.buzz{width:min(66vw,36vh);aspect-ratio:1;flex:none;border-radius:50%;border:0;font-family:var(--display);font-size:clamp(24px,9vw,52px);
   color:var(--soft2);background:var(--pine-700);box-shadow:inset 0 -12px 0 rgba(0,0,0,.25),0 0 0 10px rgba(255,248,234,.06);line-height:1;padding:.4em}
 .buzz.ready{color:var(--snow);box-shadow:inset 0 -12px 0 rgba(0,0,0,.25),0 0 0 10px rgba(235,190,77,.35)}
 .buzz.live{background:var(--berry);color:#fff;box-shadow:inset 0 -14px 0 rgba(0,0,0,.25),0 0 0 10px rgba(194,42,55,.35),0 0 60px rgba(194,42,55,.7)}
@@ -271,34 +324,46 @@ dialog::backdrop{background:rgba(5,22,17,.72)}
 .pform .btn{font-size:1.2rem;padding:.8em}
 .teams{display:grid;gap:10px;width:100%}
 .teams .btn{background:var(--c);color:#10231c;font-size:1.15rem;padding:.8em}
-.standings{display:grid;gap:4px;font-size:.95rem;color:var(--soft)}
-.standings div{display:flex;justify-content:space-between;gap:10px;padding:2px 4px}
+.standings{display:grid;gap:2px;font-size:.92rem;color:var(--soft)}
+.standings div{display:flex;justify-content:space-between;gap:10px;padding:1px 4px}
 .standings .me{color:var(--gold);font-weight:700}
-.rgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px;width:100%}
-.rgrid span{font-size:.7rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.rgrid .btn{padding:.7em 0;font-family:var(--display);font-weight:400}
+.rgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px;width:100%}
+.rgrid span{font-size:.68rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.rgrid .btn{padding:.75em 0;font-family:var(--display);font-weight:400;font-size:clamp(11px,calc(26vw / var(--cols)),18px)}
 .rctl{display:grid;gap:10px;width:100%}.rctl .btn{font-size:1.15rem;padding:.85em}
+.rctl .btn.side{background:var(--c);color:#10231c}
 .ansbox{background:var(--gold);color:var(--ink);border-radius:12px;padding:10px 14px;width:100%;font-weight:800;font-size:1.2rem}
 .ansbox small{display:block;font-weight:600}
 
 #printkey{display:none}
 @media print{
   body{background:#fff;color:#000}
-  #app,dialog{display:none!important}
+  #app,dialog,.splat{display:none!important}
   #printkey{display:block;font:12pt/1.35 Georgia,serif;color:#000}
   #printkey h1{font:700 18pt Georgia,serif}#printkey h2{font:700 13pt Georgia,serif;margin:14pt 0 4pt}
   #printkey table{border-collapse:collapse;width:100%}#printkey td{border-bottom:1px solid #999;padding:3pt 6pt;vertical-align:top}
 }
 @media (max-width:720px){
   .lobby{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .lobby .acts{justify-content:center}
   .joinhint{display:none}
   .top{gap:8px}
+  .rule{grid-template-columns:1fr}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .phone{max-width:none}
+  .pmain{flex-direction:row;flex-wrap:wrap}
+  .pq{flex:1 1 40%;max-height:60vh;width:auto}
+  .buzz{width:min(34vw,62vh)}
+  .standings{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .wrapL,.wrapR,.flake{display:none}
-  .status .live,.buzz.early{animation:none}
+  .wrapL,.wrapR,.flake,.splat .ball{display:none}
+  .splat svg{animation:splatfade 1.4s forwards}
+  .status .live,.buzz.early,.clock.up{animation:none}
   .gift,.btn{transition:none}
 }
+@keyframes splatfade{0%,70%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -306,6 +371,7 @@ dialog::backdrop{background:rgba(5,22,17,.72)}
 <dialog id="dlg"></dialog>
 <div id="printkey"></div>
 <input type="file" id="file" accept="application/json,.json" hidden>
+<input type="file" id="mfile" accept="image/*,video/*,audio/*" hidden>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -341,6 +407,7 @@ const params = new URLSearchParams(location.search);
 const LOCAL = params.has('local');           // same-browser test mode: tabs talk to each other without the internet
 const BASE = location.href.split(/[?#]/)[0];
 const COLORS = ['#F0596A', '#F2C14E', '#7CC6E8', '#7FD9A6', '#C29BEA', '#F59A55', '#F58DB6', '#D5DEE0'];
+const MAXC = 8, MAXR = 8;
 const ACT = {};
 
 /* Re-render only when the markup changed, and keep whatever the person is typing. */
@@ -377,22 +444,60 @@ function makeBus(topic, onMsg, onStatus) {
   return { send: m => { if (ready) ch.send({ type: 'broadcast', event: 'm', payload: m }); }, close: () => sbClient.removeChannel(ch) };
 }
 
-/* ---------- surprises ---------- */
-const SUR = {
-  double:   { kind: 'nice',    what: t => `The ${t} is worth twice its points.` },
-  steal:    { kind: 'nice',    what: t => `Answer right and also take the ${t}’s points from a rival you choose.` },
-  swap:     { kind: 'nice',    what: () => 'Answer right and you may swap scores with any rival.' },
-  helper:   { kind: 'nice',    what: t => `Last place gets the ${t}’s points on the spot.` },
-  star:     { kind: 'nice',    what: () => 'Worth triple if last place answers it.' },
-  stocking: { kind: 'nice',    what: t => `Whoever picked the ${t} gets its points for free.` },
-  raid:     { kind: 'naughty', what: t => `First place loses the ${t}’s points on the spot.` },
-  snowed:   { kind: 'naughty', what: () => 'First place has to sit this question out.' },
-  ice:      { kind: 'naughty', what: t => `Wrong answers cost the ${t}’s points on this question.` }
+/* ---------- uploaded pictures, videos and sounds live in this browser's IndexedDB ---------- */
+const MDB = {
+  p: null,
+  open() { return this.p || (this.p = new Promise((res, rej) => { const r = indexedDB.open('jeoparty', 1); r.onupgradeneeded = () => r.result.createObjectStore('media'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); },
+  tx(mode, fn) { return this.open().then(db => new Promise((res, rej) => { const t = db.transaction('media', mode), q = fn(t.objectStore('media')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); })); },
+  put(id, blob) { return this.tx('readwrite', s => s.put(blob, id)); },
+  get(id) { return this.tx('readonly', s => s.get(id)).catch(() => null); },
+  del(id) { return this.tx('readwrite', s => s.delete(id)).catch(() => {}); }
 };
-const GROUPS = { nice: ['helper', 'star', 'stocking'], naughty: ['raid', 'snowed', 'ice'] };
-const RANDOM_KEYS = ['double', 'steal', 'swap', 'nice', 'naughty'];
-const SUR_KEYS = [...Object.keys(SUR), 'nice', 'naughty'];
-const resolveSur = k => GROUPS[k] ? rnd(GROUPS[k]) : k;
+const MURL = new Map(), MEL = new Map();
+async function mediaUrl(id) {
+  if (MURL.has(id)) return MURL.get(id);
+  const b = await MDB.get(id); if (!b) return '';
+  const u = URL.createObjectURL(b); MURL.set(id, u); return u;
+}
+const mediaKind = type => type.startsWith('image/') ? 'image' : type.startsWith('video/') ? 'video' : type.startsWith('audio/') ? 'audio' : '';
+const mediaRefs = cfg => cfg.cats.flatMap(c => c.clues.flatMap(cl => [cl.qm, cl.am])).filter(Boolean);
+const MEDIA_ICON = { image: '🖼️', video: '🎬', audio: '🔊' };
+/* Put the real <img>/<video>/<audio> elements into their slots after each render, without restarting playback. */
+function mountMedia(wasPlaying) {
+  const live = new Set();
+  app.querySelectorAll('.mslot[data-mid]').forEach(slot => {
+    const id = slot.dataset.mid, kind = slot.dataset.kind; live.add(id);
+    let el = MEL.get(id);
+    if (!el) {
+      const url = MURL.get(id);
+      if (!url) { mediaUrl(id).then(u => { if (u) mountMedia(); else if (slot.isConnected) slot.textContent = 'This file is not saved on this computer.'; }); return; }
+      el = document.createElement(kind === 'image' ? 'img' : kind); el.src = url;
+      if (kind === 'image') el.alt = ''; else { el.controls = true; el.preload = 'auto'; el.playsInline = true; }
+      MEL.set(id, el);
+    }
+    if (el.parentNode !== slot) { slot.appendChild(el); if (wasPlaying && wasPlaying.has(id) && el.paused) el.play().catch(() => {}); }
+  });
+  MEL.forEach((el, id) => { if (!live.has(id)) { if (el.tagName !== 'IMG') { try { el.pause(); el.currentTime = 0; } catch {} } if (el.parentNode) el.remove(); } });
+}
+const playingNow = () => new Set([...MEL].filter(([, el]) => el.tagName !== 'IMG' && el.isConnected && !el.paused && !el.ended).map(([id]) => id));
+/* Shrink the question text until the card holds everything. */
+function fitText() {
+  for (const [boxSel, sel] of [['.cardmid', '.q,.a,.supnote,.hintline,.frows,.supname'], ['.done', 'ol,h2'], ['.first', 'h2,.acts .btn']]) {
+    const box = $(boxSel); if (!box) continue;
+    const els = [...box.querySelectorAll(sel)]; els.forEach(e => { e.style.fontSize = ''; });
+    for (let i = 0; i < 16 && box.scrollHeight > box.clientHeight + 1; i++) els.forEach(e => { e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * .9 + 'px'; });
+  }
+}
+window.addEventListener('resize', fitText);
+
+/* ---------- surprises: what they do (names and icons come from the theme) ---------- */
+const SUR = {
+  double: { mult: 2, what: t => `The ${t} is worth double.` },
+  triple: { mult: 3, what: t => `The ${t} is worth triple.` },
+  steal:  { mult: 1, what: () => 'Answer right to win the points and also take the same amount from any rival.' },
+  potato: { mult: 1, what: t => `Whoever picked the ${t} may keep the question or toss it to a rival, who has to answer. A miss costs that rival the points, then everyone else can steal.` }
+};
+const SUR_KEYS = Object.keys(SUR);
 
 /* ---------- starter questions (replace them in setup) ---------- */
 const SAMPLE = [
@@ -471,75 +576,103 @@ const SAMPLE_TG = [
     ['Which amino acid in turkey is often blamed for the nap after dinner?', 'Tryptophan'],
     ['What is the scientific name for a bird’s wishbone?', 'The furcula']]]
 ];
+
 /* ---------- themes: look, wording and starter questions ---------- */
 const THEMES = {
   christmas: {
-    label: 'Christmas', icon: '🎁', tile: 'gift', tiles: 'gifts',
+    label: 'Christmas', icon: '🎁', tile: 'gift', tiles: 'gifts', splat: 'snow',
     blurb: 'A Christmas quiz board for your party. Write the questions, hide a few surprises inside the gifts, put this screen on the TV, and let everyone race to buzz in from their phones.',
     teams: ['Team Tinsel', 'Team Mistletoe', 'Team Eggnog'],
-    sur: { double: ['Double points', '✨'], steal: ['Sleigh heist', '🛷'], swap: ['Gift swap', '🔁'], helper: ['Santa’s helper', '🎅'], star: ['North Star', '⭐'],
-      stocking: ['Stocking stuffer', '🧦'], raid: ['Krampus raid', '👹'], snowed: ['Snowed in', '❄️'], ice: ['Thin ice', '🧊'] },
-    groups: { nice: ['🎅 Nice-list gifts', 'A random nice-list gift'], naughty: ['👹 Naughty-list trouble', 'Random naughty-list trouble'] },
-    raid: (pts, names) => `Krampus takes ${pts} points from ${names}.`, raidTie: 'Everyone is tied, so Krampus leaves empty-handed.',
-    frozen: 'snowed in', frozenTie: 'Nobody is ahead, so nobody is snowed in.', champ: 'Top of the nice list',
-    sample: SAMPLE,
+    sur: { double: ['Double points', '✨'], triple: ['Triple points', '🌟'], steal: ['Sleigh heist', '🛷'], potato: ['Hot potato', '🥔'] },
+    champ: 'Top of the nice list', sample: SAMPLE,
     final: { cat: 'Santa in advertising', q: 'Which soft drink company’s 1930s ads helped fix the image of Santa as a jolly man in a red suit?', a: 'Coca-Cola' }
   },
   thanksgiving: {
-    label: 'Thanksgiving', icon: '🦃', tile: 'dish', tiles: 'dishes',
+    label: 'Thanksgiving', icon: '🦃', tile: 'dish', tiles: 'dishes', splat: 'mash',
     blurb: 'A Thanksgiving quiz board for your party. Write the questions, tuck a few surprises under the dishes, put this screen on the TV, and let everyone race to buzz in from their phones.',
     teams: ['Team Turkey', 'Team Stuffing', 'Team Pumpkin Pie'],
-    sur: { double: ['Second helping', '🍽️'], steal: ['Pie thief', '🥧'], swap: ['Swap seats', '🪑'], helper: ['Cornucopia', '🌽'], star: ['Wishbone', '🦴'],
-      stocking: ['First slice', '🍰'], raid: ['Burnt turkey', '🔥'], snowed: ['Food coma', '😴'], ice: ['Hot potato', '🥔'] },
-    groups: { nice: ['🌽 Harvest blessings', 'A random harvest blessing'], naughty: ['🔥 Kitchen mishaps', 'A random kitchen mishap'] },
-    raid: (pts, names, single) => `${names} burned the turkey and ${single ? 'loses' : 'lose'} ${pts} points.`, raidTie: 'Everyone is tied, so the turkey comes out fine.',
-    frozen: 'food coma', frozenTie: 'Nobody is ahead, so nobody naps through this one.', champ: 'Head of the table',
-    sample: SAMPLE_TG,
+    sur: { double: ['Second helping', '🍽️'], triple: ['Third helping', '🥘'], steal: ['Pie thief', '🥧'], potato: ['Hot potato', '🥔'] },
+    champ: 'Head of the table', sample: SAMPLE_TG,
     final: { cat: 'The 1621 menu', q: 'According to a Pilgrim’s own account, the Wampanoag brought five of which animal to the 1621 feast?', a: 'Deer' }
   }
 };
 let THEME = 'christmas';
 const TH = () => THEMES[THEME];
-const sur = k => SUR[k] ? { kind: SUR[k].kind, name: TH().sur[k][0], icon: TH().sur[k][1], what: SUR[k].what(TH().tile) } : null;
-const randomTypes = () => [...['double', 'steal', 'swap'].map(k => [k, sur(k).icon + ' ' + sur(k).name]), ['nice', TH().groups.nice[0]], ['naughty', TH().groups.naughty[0]]];
+const sur = k => SUR[k] ? { name: TH().sur[k][0], icon: TH().sur[k][1], what: SUR[k].what(TH().tile) } : null;
 function applyTheme(n) {
   n = THEMES[n] ? n : 'christmas'; if (n === THEME && document.documentElement.dataset.theme) return;
   THEME = n; document.documentElement.dataset.theme = n;
   const f = document.getElementById('fav');
   if (f) f.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>${TH().icon}</text></svg>`);
 }
+/* The splat that lands on the screen when an answer is wrong. */
+function splat() {
+  const mash = TH().splat === 'mash', d = document.createElement('div');
+  d.className = 'splat';
+  d.style.cssText = `--x:${22 + Math.random() * 56}%;--y:${24 + Math.random() * 44}%;--r:${Math.round(Math.random() * 360)}deg;--fx:${Math.round(Math.random() * 60 - 30)}vw;--s1:${mash ? '#F6E7B8' : '#EAF3F8'};--s2:${mash ? '#D9BF7A' : '#BFD6E4'}`;
+  const main = mash ? '#F6E7B8' : '#FFFFFF', shade = mash ? '#E4CC8C' : '#D5E6F0';
+  d.innerHTML = `<i class="ball"></i><svg viewBox="0 0 100 100" aria-hidden="true">
+    <path fill="${main}" d="M50 9c8-3 11 8 19 6 10-2 12 10 20 14 8 5 0 13 4 21 4 10-6 12-6 22 0 10-12 8-18 16-7 8-14 0-22 4-10 4-14-6-22-8-10-2-8-14-14-22-6-8 2-16-2-24-4-10 8-12 12-20 6-10 18-4 29-9z"/>
+    <circle fill="${main}" cx="7" cy="20" r="3.2"/><circle fill="${main}" cx="95" cy="72" r="2.6"/><circle fill="${main}" cx="19" cy="94" r="2.2"/><circle fill="${main}" cx="82" cy="6" r="2.4"/><circle fill="${main}" cx="60" cy="97" r="1.8"/>
+    <path fill="${shade}" d="M36 40c6-8 20-9 27-2 6 7 4 18-4 23-9 5-21 2-25-6-2-5-1-11 2-15z" opacity=".75"/>
+    ${mash ? '<path fill="#8A5A2B" d="M38 42c7-5 17-4 22 1 4 5-2 8-1 13 1 6-6 7-8 3-2-4-5 0-9-2-5-3-8-11-4-15z"/><rect x="46" y="36" width="9" height="8" rx="1.5" fill="#F4C430" transform="rotate(12 50 40)"/>' : '<circle fill="#fff" cx="42" cy="38" r="5"/>'}
+  </svg>`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 2900);
+}
+
+/* ---------- a fresh setup ---------- */
+const blankClue = () => ({ q: '', a: '', hint: '', qm: null, am: null, sup: '' });
 const DEFAULT = (theme = 'christmas') => {
   const t = THEMES[theme] || THEMES.christmas;
   return {
     title: 'Jeoparty', theme: THEMES[theme] ? theme : 'christmas', mode: 'teams',
-    teams: t.teams.map(name => ({ name })),
-    solo: [], cols: 6, rows: 5, base: 100, autoOpen: false,
-    cats: t.sample.map(([name, cl]) => ({ name, clues: cl.map(([q, a]) => ({ q, a, sup: '' })) })),
-    sur: { mode: 'random', count: 5, types: { double: true, steal: true, swap: true, nice: true, naughty: true } },
+    teams: t.teams.map(name => ({ name })), solo: [], cols: 6, rows: 5, base: 100,
+    rules: { order: 'buzz', wrongCost: false, timeoutCost: false, retry: false, answerSecs: 10, autoOpen: false },
+    cats: Array.from({ length: MAXC }, (_, i) => ({ name: t.sample[i] ? t.sample[i][0] : '', clues: Array.from({ length: MAXR }, (_, j) => {
+      const s = t.sample[i] && t.sample[i][1][j]; return { ...blankClue(), q: s ? s[0] : '', a: s ? s[1] : '' }; }) })),
+    sur: { mode: 'random', count: 5, types: { double: true, triple: true, steal: true, potato: true } },
     final: { on: true, ...t.final, seconds: 30 }
   };
 };
 function normalize(s) {
   const th = THEMES[s.theme] ? s.theme : 'christmas', d = DEFAULT(th), c = { ...d, ...s, theme: th };
+  const ref = m => m && typeof m.id === 'string' && MEDIA_ICON[m.kind] ? { id: m.id, kind: m.kind, name: String(m.name || '').slice(0, 80) } : null;
   c.title = String(c.title || d.title).slice(0, 60);
   c.mode = c.mode === 'solo' ? 'solo' : 'teams';
-  c.sur = { ...d.sur, ...(s.sur || {}) }; c.sur.types = { ...d.sur.types, ...((s.sur || {}).types || {}) };
+  const r = { ...d.rules, ...(s.rules || {}) }; if (s.autoOpen && !s.rules) r.autoOpen = true;
+  c.rules = { order: r.order === 'turns' ? 'turns' : 'buzz', wrongCost: !!r.wrongCost, timeoutCost: !!r.timeoutCost, retry: !!r.retry, answerSecs: clamp(Math.round(+r.answerSecs) || 0, 0, 120), autoOpen: !!r.autoOpen };
+  c.sur = { ...d.sur, ...(s.sur || {}) }; c.sur.types = Object.fromEntries(SUR_KEYS.map(k => [k, ((s.sur || {}).types || {})[k] !== false]));
   if (!['random', 'manual', 'off'].includes(c.sur.mode)) c.sur.mode = 'random';
-  c.sur.count = clamp(+c.sur.count || 0, 1, 12);
+  c.sur.count = clamp(+c.sur.count || 0, 1, 16);
   c.final = { ...d.final, ...(s.final || {}) }; c.final.seconds = clamp(+c.final.seconds || 30, 10, 120);
   c.teams = Array.isArray(s.teams) && s.teams.length >= 2 ? s.teams.slice(0, 8).map(t => ({ name: String(t.name || '') })) : d.teams;
   c.solo = Array.isArray(s.solo) ? s.solo.slice(0, 16).map(String) : [];
-  c.cats = Array.from({ length: 6 }, (_, i) => {
+  c.cats = Array.from({ length: MAXC }, (_, i) => {
     const sc = (Array.isArray(s.cats) ? s.cats : [])[i] || {};
-    return { name: String(sc.name || ''), clues: Array.from({ length: 5 }, (_, j) => {
+    return { name: String(sc.name || ''), clues: Array.from({ length: MAXR }, (_, j) => {
       const cl = (sc.clues || [])[j] || {};
-      return { q: String(cl.q || ''), a: String(cl.a || ''), sup: SUR_KEYS.includes(cl.sup) ? cl.sup : '' };
+      return { q: String(cl.q || ''), a: String(cl.a || ''), hint: String(cl.hint || ''), qm: ref(cl.qm), am: ref(cl.am), sup: SUR_KEYS.includes(cl.sup) ? cl.sup : '' };
     }) };
   });
-  c.cols = clamp(+c.cols || 6, 3, 6); c.rows = clamp(+c.rows || 5, 3, 5); c.base = +c.base === 200 ? 200 : 100; c.autoOpen = !!c.autoOpen;
+  c.cols = clamp(+c.cols || 6, 3, MAXC); c.rows = clamp(+c.rows || 5, 3, MAXR); c.base = +c.base === 200 ? 200 : 100;
+  delete c.autoOpen; delete c.media;
   return c;
 }
 function setPath(o, path, v) { const ks = path.split('.'); const last = ks.pop(); for (const k of ks) o = o[k]; o[last] = v; }
+const finalOn = cfg => !!(cfg.final.on && cfg.final.q.trim());
+/* The house rules in plain sentences, for the setup summary and the lobby. */
+function rulesText(cfg) {
+  const R = cfg.rules, t = THEMES[cfg.theme] || THEMES.christmas, who = cfg.mode === 'teams' ? 'team' : 'player', out = [];
+  out.push(R.order === 'turns'
+    ? `${cfg.mode === 'teams' ? 'Teams' : 'Players'} take turns picking a ${t.tile} and answering it. If they miss, the host can open the buzzers so everyone else can steal.`
+    : `First to buzz in answers. Get it right and you pick the next ${t.tile}.`);
+  out.push(R.answerSecs ? `You get ${R.answerSecs} seconds to answer. Running out of time ${R.timeoutCost ? 'costs you the question’s points' : 'costs nothing'}.` : 'There is no time limit on answers.');
+  out.push(R.wrongCost ? 'A wrong answer costs you the question’s points.' : 'Wrong answers cost nothing.');
+  out.push(R.retry ? `After a miss, your ${who} can try the same question again.` : `One try per question: miss it and your ${who} sits out until the next one.`);
+  if (cfg.sur.mode !== 'off') out.push(`Some ${t.tiles} hide a surprise: ${list(SUR_KEYS.filter(k => cfg.sur.mode === 'manual' || cfg.sur.types[k]).map(k => t.sur[k][0].toLowerCase()))}.`);
+  if (finalOn(cfg)) out.push('The game ends with one final question that everyone bets on.');
+  return out;
+}
 
 /* ---------- global event wiring ---------- */
 document.addEventListener('click', e => {
@@ -550,33 +683,41 @@ document.addEventListener('pointerdown', e => {
   const el = e.target.closest('[data-down]'); if (!el) return;
   e.preventDefault(); const f = ACT[el.dataset.down]; if (f) f({ ...el.dataset }, el, e);
 });
+document.addEventListener('keydown', e => {   // Enter in a box does what its button does
+  if (e.key !== 'Enter' || !e.target.dataset || !e.target.dataset.enter) return;
+  e.preventDefault(); const f = ACT[e.target.dataset.enter]; if (f) f({ ...e.target.dataset }, e.target, e);
+});
 
 /* =====================================================================
    HOST (the big screen)
    ===================================================================== */
 function startHost() {
   let config = (() => { const s = store.get('ssq.config'); return s && typeof s === 'object' ? normalize(s) : DEFAULT(); })();
-  let g = store.get('ssq.game'); if (!g || g.v !== 2) g = null;
-  const ui = { sound: store.get('ssq.sound') !== false, undo: [], wrap: '', conn: 'connecting', tile: null, timer: null };
+  let g = store.get('ssq.game'); if (!g || g.v !== 3) g = null;
+  const ui = { sound: store.get('ssq.sound') !== false, undo: [], wrap: '', conn: 'connecting', tile: null, editing: false, pending: null, msg: '' };
   let bus = null, hbus = null;
 
   const saveCfg = () => store.set('ssq.config', config);
   const side = id => g.sides.find(s => s.id === id);
   const val = r => g.cfg.base * (r + 1);
   const key = (c, r) => c + '-' + r;
-  const playable = cfg => { const t = []; for (let c = 0; c < cfg.cols; c++) for (let r = 0; r < cfg.rows; r++) if (cfg.cats[c].clues[r].q.trim()) t.push(key(c, r)); return t; };
+  const playable = cfg => { const t = []; for (let c = 0; c < cfg.cols; c++) for (let r = 0; r < cfg.rows; r++) if (cfg.cats[c].clues[r].q.trim() || cfg.cats[c].clues[r].qm) t.push(key(c, r)); return t; };
   const tilesLeft = () => playable(g.cfg).filter(k => !g.used[k]).length;
   const joinUrl = () => BASE + '?room=' + g.room + (LOCAL ? '&local=1' : '');
   const remoteUrl = () => BASE + '?host=' + g.room + '-' + g.hkey + (LOCAL ? '&local=1' : '');
   const finalMax = s => Math.max(s.score, g.cfg.base * g.cfg.rows);
-  const eligible = s => g.clue && !g.clue.locked.includes(s.id) && !g.clue.frozen.includes(s.id);
+  const eligible = s => g.clue && !g.clue.locked.includes(s.id);
+  const nextSide = id => { const i = g.sides.findIndex(s => s.id === id); return g.sides.length ? g.sides[(i + 1) % g.sides.length].id : null; };
+  const turnStart = c => g.cfg.rules.order === 'turns' && !c.steal && !!side(c.turn);
+  const wagerOf = id => side(id) ? clamp(((g.final.wagers[id] || {}).amt) || 0, 0, finalMax(side(id))) : 0;
 
   /* --- sound --- */
   let actx = null;
+  const audio = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch {} return actx; };
+  window.addEventListener('pointerdown', audio, { once: true }); window.addEventListener('keydown', audio, { once: true });
   function tone(freqs, dur = .11, type = 'triangle', vol = .09) {
-    if (!ui.sound) return;
+    if (!ui.sound || !audio()) return;
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       const t0 = actx.currentTime;
       freqs.forEach((f, i) => {
         const o = actx.createOscillator(), gn = actx.createGain();
@@ -588,28 +729,33 @@ function startHost() {
   }
   const sfx = {
     buzz: () => tone([988, 1319], .08), right: () => tone([523, 659, 784, 1047], .1), wrong: () => tone([196, 147], .2, 'sawtooth', .05),
-    surprise: () => tone([1319, 1568, 2093, 1568, 2093], .08, 'sine'), open: () => tone([784], .07), win: () => tone([523, 659, 784, 1047, 784, 1047, 1319], .13)
+    surprise: () => tone([1319, 1568, 2093, 1568, 2093], .08, 'sine'), open: () => tone([784], .07), win: () => tone([523, 659, 784, 1047, 784, 1047, 1319], .13),
+    time: () => tone([440, 440, 330], .16, 'square', .05), thud: () => tone([110, 70], .09, 'sine', .25)
   };
 
   /* --- game lifecycle --- */
   function placeSurprises(cfg) {
     const out = {}, tiles = playable(cfg);
-    if (cfg.sur.mode === 'manual') {
-      tiles.forEach(k => { const [c, r] = k.split('-'); const s = cfg.cats[c].clues[r].sup; if (s) out[k] = resolveSur(s); });
-    } else if (cfg.sur.mode === 'random') {
-      const types = RANDOM_KEYS.filter(t => cfg.sur.types[t]);
-      if (types.length) shuffle(tiles).slice(0, cfg.sur.count).forEach(k => { out[k] = resolveSur(rnd(types)); });
+    if (cfg.sur.mode === 'manual') tiles.forEach(k => { const [c, r] = k.split('-'); const s = cfg.cats[c].clues[r].sup; if (s) out[k] = s; });
+    else if (cfg.sur.mode === 'random') {
+      const types = SUR_KEYS.filter(t => cfg.sur.types[t]);
+      if (types.length) shuffle(tiles).slice(0, cfg.sur.count).forEach(k => { out[k] = rnd(types); });
     }
     return out;
   }
+  const teamSides = cfg => cfg.teams.map((t, i) => ({ id: 's' + i, name: t.name.trim() || 'Team ' + (i + 1), color: COLORS[i % COLORS.length], score: 0 }));
+  const soloSides = cfg => cfg.solo.filter(n => n.trim()).map((n, i) => ({ id: 'm' + uid(), name: n.trim().slice(0, 18), color: COLORS[i % COLORS.length], score: 0 }));
   function newGame() {
-    const cfg = clone(config);
-    const letters = 'ABCDEFGHJKMNPQRSTVWXYZ';
-    const room = Array.from({ length: 4 }, () => rnd(letters.split(''))).join('');
-    const sides = cfg.mode === 'teams'
-      ? cfg.teams.map((t, i) => ({ id: 's' + i, name: t.name.trim() || 'Team ' + (i + 1), color: COLORS[i % COLORS.length], score: 0 }))
-      : cfg.solo.filter(n => n.trim()).map((n, i) => ({ id: 'm' + uid(), name: n.trim().slice(0, 18), color: COLORS[i % COLORS.length], score: 0 }));
-    return { v: 2, room, hkey: uid(), phase: 'lobby', cfg, sides, players: [], used: {}, sup: placeSurprises(cfg), picker: null, clue: null, final: null, seq: 0 };
+    const cfg = clone(config), letters = 'ABCDEFGHJKMNPQRSTVWXYZ'.split('');
+    return { v: 3, room: Array.from({ length: 4 }, () => rnd(letters)).join(''), hkey: uid(), phase: 'lobby', cfg,
+      sides: cfg.mode === 'teams' ? teamSides(cfg) : soloSides(cfg), players: [], used: {}, sup: placeSurprises(cfg), picker: null, clue: null, final: null, seq: 0 };
+  }
+  function applyEdit() {       // back from "Edit the game": same room, same phones, new questions and rules
+    const cfg = clone(config), modeChanged = cfg.mode !== g.cfg.mode;
+    g.cfg = cfg; g.sup = placeSurprises(cfg); g.used = {};
+    if (cfg.mode === 'teams') { g.sides = teamSides(cfg); g.players = modeChanged ? [] : g.players.filter(p => side(p.side)); }
+    else if (modeChanged) { g.sides = soloSides(cfg); g.players = []; }
+    ui.editing = false; ui.undo = [];
   }
   function connect() {
     disconnect();
@@ -617,41 +763,43 @@ function startHost() {
     hbus = makeBus('ssq-' + g.room + '-h-' + g.hkey, onRemoteMsg, s => { if (s === 'on') sync(); });
   }
   function disconnect() { if (bus) bus.close(); if (hbus) hbus.close(); bus = hbus = null; }
-  function snap() { ui.undo.push(JSON.stringify(g)); if (ui.undo.length > 40) ui.undo.shift(); }
+  function snap() { ui.undo.push(JSON.stringify(g)); if (ui.undo.length > 60) ui.undo.shift(); }
   function commit() { store.set('ssq.game', g); render(); sync(); }
-  function sync() { if (!g) return; if (bus) bus.send({ t: 'state', s: pub() }); if (hbus) hbus.send({ t: 'hstate', s: hpub() }); }
+  function sync() { if (!g) return; try { if (bus) bus.send({ t: 'state', s: pub() }); if (hbus) hbus.send({ t: 'hstate', s: hpub() }); } catch (e) { console.error(e); } }
   setInterval(() => { if (g) sync(); }, 4000);
+  const secsLeft = c => c && c.deadline ? Math.max(0, Math.ceil((c.deadline - Date.now()) / 1000)) : null;
 
   /* --- what phones are told --- */
   function pub() {
-    const c = g.clue, f = g.final, cfg = g.cfg;
+    const c = g.clue, f = g.final, cfg = g.cfg, cl = c && cfg.cats[c.c].clues[c.r];
     const names = map => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, v.by]));
     return {
-      title: cfg.title, theme: cfg.theme, mode: cfg.mode, phase: g.phase, room: g.room, picker: g.picker,
+      title: cfg.title, theme: cfg.theme, mode: cfg.mode, order: cfg.rules.order, phase: g.phase, room: g.room, picker: g.picker,
       sides: g.sides.map(({ id, name, color, score }) => ({ id, name, color, score })),
       players: g.players.map(({ pid, name, side }) => ({ pid, name, side })),
       clue: c && {
-        seq: c.seq, cat: cfg.cats[c.c].name, value: c.value, stage: c.stage, sup: c.sup, note: c.note,
-        q: c.stage === 'surprise' ? '' : cfg.cats[c.c].clues[c.r].q, a: c.stage === 'revealed' ? cfg.cats[c.c].clues[c.r].a : '',
-        buzzed: c.buzzed, who: c.who, locked: c.locked, frozen: c.frozen, won: c.won || null
+        seq: c.seq, cat: cfg.cats[c.c].name, value: c.value * c.mult, stage: c.stage, sup: c.sup, note: c.note, turn: c.turn, steal: !!c.steal, forced: c.forced || null,
+        q: c.stage === 'surprise' ? '' : cl.q, media: c.stage !== 'surprise' && !!(cl.qm || (c.stage === 'revealed' && cl.am)), hint: c.hint ? cl.hint : '',
+        a: c.stage === 'revealed' ? cl.a : '', buzzed: c.buzzed, who: c.who, locked: c.locked, won: c.won || null, left: secsLeft(c), timeUp: !!c.timeUp
       },
       final: f && {
         stage: f.stage, cat: cfg.final.cat, q: f.stage === 'wager' ? '' : cfg.final.q, left: f.left, closed: !!f.closed,
-        max: Object.fromEntries(g.sides.map(s => [s.id, finalMax(s)])), wagerBy: names(f.wagers), answerBy: names(f.answers), judged: f.judged
+        max: Object.fromEntries(g.sides.map(s => [s.id, finalMax(s)])), wagerBy: names(f.wagers), wager: Object.fromEntries(Object.entries(f.wagers).map(([k, v]) => [k, v.amt])),
+        answerBy: names(f.answers), judged: f.judged
       }
     };
   }
   /* --- what the host's own phone is told (includes answers) --- */
   function hpub() {
-    const c = g.clue, f = g.final, cfg = g.cfg, cur = f && f.stage === 'reveal' ? f.order[f.idx] : null;
+    const c = g.clue, f = g.final, cfg = g.cfg, cur = f && f.stage === 'reveal' ? f.order[f.idx] : null, cl = c && cfg.cats[c.c].clues[c.r];
     return {
       title: cfg.title, theme: cfg.theme, phase: g.phase, room: g.room, picker: g.picker,
       sides: g.sides.map(({ id, name, color, score }) => ({ id, name, color, score })),
       board: g.phase === 'board' ? { cols: cfg.cols, rows: cfg.rows, base: cfg.base, cats: cfg.cats.slice(0, cfg.cols).map(x => x.name), open: playable(cfg).filter(k => !g.used[k]) } : null,
-      clue: c && { cat: cfg.cats[c.c].name, value: c.value, stage: c.stage, q: cfg.cats[c.c].clues[c.r].q, a: cfg.cats[c.c].clues[c.r].a, who: c.who, note: c.note, sup: c.sup },
+      clue: c && { cat: cfg.cats[c.c].name, value: c.value * c.mult, stage: c.stage, q: cl.q, a: cl.a, hint: cl.hint, media: !!(cl.qm || cl.am), who: c.who, note: c.note, sup: c.sup, left: secsLeft(c) },
       final: f && { stage: f.stage, cat: cfg.final.cat, q: cfg.final.q, a: cfg.final.a,
-        cur: cur && { name: side(cur).name, answer: (f.answers[cur] || {}).text || '', wager: wagerOf(cur) } },
-      ctrls: controls().filter(b => b.a !== 'quit')
+        cur: cur && side(cur) ? { name: side(cur).name, answer: (f.answers[cur] || {}).text || '', wager: wagerOf(cur) } : null },
+      ctrls: controls().filter(b => b.a !== 'quit').map(b => ({ l: b.rl || b.l, a: b.a, k: b.k, d: b.d, c: b.d.id && side(b.d.id) ? side(b.d.id).color : '' }))
     };
   }
 
@@ -667,7 +815,7 @@ function startHost() {
     if (m.t === 'wager' && f.stage === 'wager') {
       f.wagers[p.side] = { amt: clamp(Math.floor(+m.amt) || 0, 0, finalMax(side(p.side))), by: p.name }; commit();
     }
-    if (m.t === 'answer' && f.stage === 'question' && !f.closed) {
+    if (m.t === 'answer' && f.stage === 'question' && (!f.closed || Date.now() - (f.closedAt || 0) < 3000)) {
       f.answers[p.side] = { text: String(m.text || '').slice(0, 90), by: p.name }; commit();
     }
   }
@@ -680,105 +828,107 @@ function startHost() {
       if (p) { p.name = name; p.side = m.side; } else g.players.push({ pid: String(m.pid), name, side: m.side });
     } else if (p && side(p.side)) { p.name = name; side(p.side).name = name; }
     else {
-      if (g.sides.length >= 20) return sync();
+      if (g.sides.length >= 24) return sync();
       const id = 'p' + String(m.pid);
       g.sides.push({ id, name, color: COLORS[g.sides.length % COLORS.length], score: 0 });
       g.players = g.players.filter(x => x.pid !== m.pid); g.players.push({ pid: String(m.pid), name, side: id });
     }
     commit();
   }
-  const REMOTE_OK = ['pick', 'clueShow', 'open', 'revealNow', 'judge', 'cancelBuzz', 'target', 'back', 'finalStart', 'finalQuestion', 'finalReveal', 'finalJudge', 'finalShowA', 'finish', 'startBoard', 'undo', 'buzzSide', 'rematch'];
+  const REMOTE_OK = ['pick', 'clueShow', 'toss', 'open', 'revealNow', 'judge', 'timeout', 'hint', 'cancelBuzz', 'target', 'back', 'first', 'finalStart', 'finalQuestion', 'finalReveal', 'finalJudge', 'finalShowA', 'finish', 'startBoard', 'undo', 'buzzSide', 'rematch'];
   function onRemoteMsg(m) {
     if (!g || !m) return;
     if (m.t === 'hi') return sync();
-    if (m.t === 'act' && REMOTE_OK.includes(m.a)) ACT[m.a](m.d || {});
+    if (m.t === 'act' && REMOTE_OK.includes(m.a) && !ui.editing) ACT[m.a](m.d || {});
   }
 
-  /* --- surprises take effect the moment the gift is opened --- */
-  function applySurprise(c) {
-    const v = c.value, sc = g.sides.map(s => s.score), max = Math.max(...sc), min = Math.min(...sc), tied = max === min;
-    const lead = tied ? [] : g.sides.filter(s => s.score === max), last = tied ? [] : g.sides.filter(s => s.score === min);
-    const pk = side(g.picker), nm = a => list(a.map(s => s.name)), one = a => a.length === 1;
-    switch (c.sup) {
-      case 'double': c.mult = 2; c.note = `This ${TH().tile} is worth double: ${fmt(v * 2)} points.`; break;
-      case 'steal': c.note = `Answer right and you also take ${fmt(v)} points from a rival you choose.`; break;
-      case 'swap': c.note = 'Answer right and you may swap scores with any rival.'; break;
-      case 'helper':
-        if (last.length) { last.forEach(s => s.score += v); c.note = `${nm(last)} ${one(last) ? 'is' : 'are'} in last place and ${one(last) ? 'gets' : 'each get'} ${fmt(v)} points right now.`; }
-        else if (pk) { pk.score += v; c.note = `Everyone is tied, so ${pk.name} gets ${fmt(v)} points for picking it.`; }
-        break;
-      case 'star':
-        if (last.length) { c.star = last.map(s => s.id); c.note = `Worth triple, ${fmt(v * 3)} points, if ${nm(last)} ${one(last) ? 'answers' : 'answer'} it.`; }
-        else { c.mult = 3; c.note = `Everyone is tied, so it is worth triple for all: ${fmt(v * 3)} points.`; }
-        break;
-      case 'stocking': if (pk) { pk.score += v; c.note = `${pk.name} picked a good one and gets ${fmt(v)} free points.`; } break;
-      case 'raid':
-        if (lead.length) { lead.forEach(s => s.score -= v); c.note = TH().raid(fmt(v), nm(lead), one(lead)); }
-        else c.note = TH().raidTie;
-        break;
-      case 'snowed':
-        if (lead.length && lead.length < g.sides.length) { c.frozen = lead.map(s => s.id); c.note = `${nm(lead)} ${one(lead) ? 'is' : 'are'} in the lead and ${one(lead) ? 'sits' : 'sit'} this one out.`; }
-        else c.note = TH().frozenTie;
-        break;
-      case 'ice': c.ice = true; c.note = `Wrong answers cost ${fmt(v)} points on this one.`; break;
-    }
+  /* --- how a question moves along --- */
+  function answerBy(c, id, who, free) {
+    const s = side(id), secs = g.cfg.rules.answerSecs;
+    Object.assign(c, { buzzed: id, who: who || s.name, stage: 'answering', free: !!free, timeUp: false, deadline: secs ? Date.now() + secs * 1000 : 0 });
+  }
+  function begin(c) {                       // the question is on screen: who may answer first?
+    if (turnStart(c)) { if (g.cfg.rules.answerSecs) c.stage = 'read'; else answerBy(c, c.turn); }
+    else c.stage = g.cfg.rules.order === 'buzz' && g.cfg.rules.autoOpen ? 'open' : 'read';
+  }
+  function showQuestion(c) { if (c.sup === 'potato' && side(c.turn) && g.sides.length > 1) c.stage = 'toss'; else begin(c); }
+  function miss(kind) {
+    const c = g.clue, R = g.cfg.rules, s = side(c.buzzed), forced = c.forced === s.id;
+    const cost = forced || (kind === 'wrong' ? R.wrongCost : R.timeoutCost) ? c.value * c.mult : 0;
+    s.score -= cost; c.miss = { name: s.name, kind, cost };
+    if (!R.retry) c.locked.push(s.id);
+    Object.assign(c, { forced: null, buzzed: null, who: '', deadline: 0, timeUp: false, steal: true, free: false });
+    g.seq++; c.seq = g.seq;
+    c.stage = !g.sides.some(eligible) ? 'revealed' : R.order === 'turns' ? 'read' : 'open';
+    kind === 'wrong' ? sfx.wrong() : sfx.time(); setTimeout(sfx.thud, 380); splat();
   }
 
-  /* --- host actions (buttons, keyboard and the host remote all call these) --- */
+  /* --- host actions (card buttons, keyboard and the host remote all call these) --- */
   Object.assign(ACT, {
-    startBoard() { if (g.phase !== 'lobby' || !g.sides.length) return; snap(); g.phase = 'board'; g.picker = rnd(g.sides).id; commit(); },
+    startBoard() { if (g.phase !== 'lobby' || !g.sides.length) return; snap(); g.phase = 'first'; commit(); },
+    first(d) { if (g.phase !== 'first') return; snap(); g.picker = side(d.id) ? d.id : rnd(g.sides).id; g.phase = 'board'; sfx.open(); commit(); },
     pick(d) {
       const c = +d.c, r = +d.r, k = key(c, r);
-      if (g.phase !== 'board' || g.used[k] || !(c < g.cfg.cols && r < g.cfg.rows) || !g.cfg.cats[c].clues[r].q.trim()) return;
+      if (g.phase !== 'board' || g.used[k] || !playable(g.cfg).includes(k)) return;
       snap(); g.seq++;
-      const sup = g.sup[k] || '';
-      g.clue = { c, r, k, value: val(r), sup, stage: sup ? 'surprise' : (g.cfg.autoOpen ? 'open' : 'read'), buzzed: null, who: '', locked: [], frozen: [], star: [], mult: 1, ice: false, note: '', seq: g.seq, won: null, pts: 0, result: '' };
-      if (sup) { applySurprise(g.clue); sfx.surprise(); }
+      if (!side(g.picker)) g.picker = g.sides[0] ? g.sides[0].id : null;
+      const sp = g.sup[k] || '', v = val(r), pk = side(g.picker);
+      const cl = g.clue = { c, r, k, value: v, sup: sp, mult: sp ? SUR[sp].mult : 1, stage: 'surprise', turn: g.picker, buzzed: null, who: '', locked: [], forced: null, steal: false, free: false,
+        hint: false, note: '', seq: g.seq, won: null, pts: 0, result: '', miss: null, deadline: 0, timeUp: false };
+      if (sp === 'double' || sp === 'triple') cl.note = `This ${TH().tile} is worth ${sp}: ${fmt(v * cl.mult)} points.`;
+      if (sp === 'steal') cl.note = `Answer right to win ${fmt(v)} points and take another ${fmt(v)} from any rival.`;
+      if (sp === 'potato') cl.note = `${pk ? pk.name : 'The picker'} can keep this question or toss it to a rival, who must answer. A miss costs that rival ${fmt(v)} points.`;
+      if (sp) sfx.surprise(); else showQuestion(cl);
       g.phase = 'clue'; commit();
     },
-    clueShow() { const c = g.clue; if (!c || c.stage !== 'surprise') return; snap(); c.stage = g.cfg.autoOpen ? 'open' : 'read'; commit(); },
-    open() { const c = g.clue; if (!c || c.stage !== 'read') return; c.stage = 'open'; sfx.open(); commit(); },
+    clueShow() { const c = g.clue; if (!c || c.stage !== 'surprise') return; snap(); showQuestion(c); commit(); },
+    toss(d) {
+      const c = g.clue; if (!c || c.stage !== 'toss') return; snap();
+      const t = side(d.id);
+      if (t && t.id !== c.turn) { c.forced = t.id; c.tossed = t.name; answerBy(c, t.id); sfx.buzz(); } else begin(c);
+      commit();
+    },
+    open() {
+      const c = g.clue; if (!c || c.stage !== 'read') return; snap();
+      if (turnStart(c)) answerBy(c, c.turn); else { c.stage = 'open'; g.seq++; c.seq = g.seq; }
+      sfx.open(); commit();
+    },
     buzzSide(d) {
       const c = g.clue, s = side(d.id);
       if (!c || c.stage !== 'open' || !s || !eligible(s)) return;
-      c.buzzed = s.id; c.who = d.who || s.name; c.stage = 'answering'; sfx.buzz(); commit();
+      snap(); answerBy(c, s.id, d.who, true); sfx.buzz(); commit();
     },
-    cancelBuzz() { const c = g.clue; if (!c || c.stage !== 'answering') return; c.buzzed = null; c.who = ''; c.stage = 'open'; g.seq++; c.seq = g.seq; commit(); },
+    cancelBuzz() { const c = g.clue; if (!c || c.stage !== 'answering' || !c.free) return; snap(); Object.assign(c, { buzzed: null, who: '', stage: 'open', deadline: 0, timeUp: false }); g.seq++; c.seq = g.seq; commit(); },
     judge(d) {
-      const c = g.clue; if (!c || c.stage !== 'answering') return;
+      const c = g.clue; if (!c || c.stage !== 'answering' || !side(c.buzzed)) return;
       snap(); const s = side(c.buzzed), ok = d.ok === '1' || d.ok === true;
-      if (ok) {
-        c.pts = c.value * (c.star.includes(s.id) ? 3 : c.mult); s.score += c.pts; c.won = s.id; g.picker = s.id; sfx.right();
-        c.stage = (c.sup === 'steal' || c.sup === 'swap') && g.sides.length > 1 ? 'target' : 'revealed';
-      } else {
-        if (c.ice) s.score -= c.value;
-        c.locked.push(s.id); c.buzzed = null; c.who = ''; sfx.wrong();
-        if (g.sides.some(eligible)) { c.stage = 'open'; g.seq++; c.seq = g.seq; } else c.stage = 'revealed';
-      }
+      if (!ok) { miss('wrong'); return commit(); }
+      c.pts = c.value * c.mult; s.score += c.pts; c.won = s.id; c.deadline = 0; c.timeUp = false; sfx.right();
+      if (g.cfg.rules.order === 'buzz') g.picker = s.id;
+      c.stage = c.sup === 'steal' && g.sides.length > 1 ? 'target' : 'revealed';
       commit();
     },
+    timeout() { const c = g.clue; if (!c || c.stage !== 'answering' || !g.cfg.rules.answerSecs || !side(c.buzzed)) return; snap(); miss('timeout'); commit(); },
+    hint() { const c = g.clue; if (!c || c.hint || ['surprise', 'revealed', 'target'].includes(c.stage)) return; snap(); c.hint = true; commit(); },
     target(d) {
       const c = g.clue; if (!c || c.stage !== 'target') return;
       snap(); const w = side(c.won), t = side(d.id);
-      if (t && t.id !== w.id) {
-        if (c.sup === 'steal') { t.score -= c.value; w.score += c.value; c.result = `${w.name} took ${fmt(c.value)} from ${t.name}.`; }
-        else { [w.score, t.score] = [t.score, w.score]; c.result = `${w.name} swapped scores with ${t.name}.`; }
-        sfx.surprise();
-      }
+      if (w && t && t.id !== w.id) { t.score -= c.value; w.score += c.value; c.result = `${w.name} took ${fmt(c.value)} from ${t.name}.`; sfx.surprise(); }
       c.stage = 'revealed'; commit();
     },
-    revealNow() { const c = g.clue; if (!c || !['read', 'open'].includes(c.stage)) return; snap(); c.stage = 'revealed'; commit(); },
-    back() { const c = g.clue; if (!c || c.stage !== 'revealed') return; snap(); g.used[c.k] = { by: c.won }; g.clue = null; g.phase = 'board'; commit(); },
-    chip(d) {
-      const c = g.clue;
-      if (c && c.stage === 'open') return ACT.buzzSide({ id: d.id });
-      if (c && c.stage === 'target') return ACT.target({ id: d.id });
-      openSide(d.id);
+    revealNow() { const c = g.clue; if (!c || !['read', 'open', 'toss'].includes(c.stage)) return; snap(); c.stage = 'revealed'; commit(); },
+    back() {
+      const c = g.clue; if (!c || c.stage !== 'revealed') return; snap();
+      g.used[c.k] = { by: c.won };
+      if (g.cfg.rules.order === 'turns') g.picker = nextSide(c.turn);
+      g.clue = null; g.phase = 'board'; commit();
     },
+    media() { const el = app.querySelector('.mslot video, .mslot audio'); if (el) el.paused ? el.play().catch(() => {}) : el.pause(); },
+    chip(d) { openSide(d.id); },
     finalStart() {
-      if (!g.cfg.final.on || !['board', 'clue'].includes(g.phase)) return;
+      if (!finalOn(g.cfg) || !['board', 'clue'].includes(g.phase)) return;
       snap(); if (g.clue) { g.used[g.clue.k] = { by: g.clue.won }; g.clue = null; }
-      g.phase = 'final'; g.final = { stage: 'wager', wagers: {}, answers: {}, judged: {}, order: [], idx: 0, showA: false, left: g.cfg.final.seconds, closed: false };
+      g.phase = 'final'; g.final = { stage: 'wager', wagers: {}, answers: {}, judged: {}, order: [], idx: 0, showA: false, left: g.cfg.final.seconds, closed: false, closedAt: 0 };
       sfx.surprise(); closeDlg(); commit();
     },
     finalQuestion() { const f = g.final; if (!f || f.stage !== 'wager') return; snap(); f.stage = 'question'; f.left = g.cfg.final.seconds; f.closed = false; commit(); },
@@ -788,9 +938,13 @@ function startHost() {
       f.order = g.sides.slice().sort((a, b) => a.score - b.score).map(s => s.id); commit();
     },
     finalJudge(d) {
-      const f = g.final; if (!f || f.stage !== 'reveal' || f.idx >= f.order.length) return;
+      const f = g.final; if (!f || f.stage !== 'reveal') return;
+      while (f.idx < f.order.length && !side(f.order[f.idx])) f.idx++;
+      if (f.idx >= f.order.length) return commit();
       snap(); const id = f.order[f.idx], ok = d.ok === '1' || d.ok === true, w = wagerOf(id);
-      side(id).score += ok ? w : -w; f.judged[id] = ok; f.idx++; ok ? sfx.right() : sfx.wrong(); commit();
+      side(id).score += ok ? w : -w; f.judged[id] = ok; f.idx++;
+      if (ok) sfx.right(); else { sfx.wrong(); setTimeout(sfx.thud, 380); splat(); }
+      commit();
     },
     finalShowA() { const f = g.final; if (!f) return; f.showA = !f.showA; commit(); },
     finish() { if (g.phase === 'done') return; snap(); g.clue = null; g.phase = 'done'; sfx.win(); closeDlg(); commit(); },
@@ -799,15 +953,23 @@ function startHost() {
       ui.undo = []; g.sides.forEach(s => s.score = 0);
       Object.assign(g, { phase: 'lobby', used: {}, sup: placeSurprises(g.cfg), clue: null, final: null, picker: null }); commit();
     },
-    undo() { const s = ui.undo.pop(); if (!s) return; const players = g.players; g = JSON.parse(s); g.players = players; closeDlg(); commit(); },
+    undo() {
+      const s = ui.undo.pop(); if (!s) return;
+      const cur = g; g = JSON.parse(s); g.players = cur.players;
+      cur.sides.forEach(x => { if (!side(x.id) && cur.players.some(p => p.side === x.id)) g.sides.push(x); });   // nobody who joined since gets dropped
+      g.seq = cur.seq + 1;                                                                                         // phones must see a fresh round number
+      if (g.clue) { g.clue.seq = g.seq; if (g.clue.stage === 'answering' && g.clue.deadline) { g.clue.deadline = Date.now() + g.cfg.rules.answerSecs * 1000; g.clue.timeUp = false; } }
+      closeDlg(); commit();
+    },
 
     /* setup */
     mode(d) { config.mode = d.m; saveCfg(); render(); },
+    rule(d) { config.rules[d.k] = d.k === 'order' ? d.m : d.m === '1'; saveCfg(); render(); },
     theme(d) {
       const from = config.theme, to = d.m; if (!THEMES[to] || (from === to && (!g || g.cfg.theme === to))) return;
       /* starter questions and team names follow the theme, but only if they were never edited */
       const was = DEFAULT(from), now = DEFAULT(to), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-      const bare = cats => cats.map(c => [c.name, c.clues.map(cl => [cl.q, cl.a])]);
+      const bare = cats => cats.map(c => [c.name, c.clues.map(cl => [cl.q, cl.a, cl.hint, !!cl.qm, !!cl.am])]);
       if (same(bare(config.cats), bare(was.cats))) config.cats.forEach((c, i) => { c.name = now.cats[i].name; c.clues.forEach((cl, j) => { cl.q = now.cats[i].clues[j].q; cl.a = now.cats[i].clues[j].a; }); });
       if (config.final.q === was.final.q && config.final.a === was.final.a) Object.assign(config.final, { cat: now.final.cat, q: now.final.q, a: now.final.a });
       if (same(config.teams, was.teams)) config.teams = now.teams;
@@ -825,25 +987,35 @@ function startHost() {
       n = (n + total) % total; openTile(Math.floor(n / config.rows), n % config.rows);
     },
     closeDlg() { closeDlg(); },
-    loadSample() { const d = DEFAULT(config.theme); config.cats = d.cats; config.final = { ...d.final, on: config.final.on, seconds: config.final.seconds }; saveCfg(); render(); },
-    clearBoard() { config.cats.forEach(c => { c.name = ''; c.clues.forEach(cl => { cl.q = cl.a = cl.sup = ''; }); }); saveCfg(); render(); },
-    exportQ() {
+    mediaAdd(d) { ui.mtarget = d.f; $('#mfile').click(); },
+    mediaDel(d) { const { c, r } = ui.tile, cl = config.cats[c].clues[r]; if (cl[d.f]) MDB.del(cl[d.f].id); cl[d.f] = null; saveCfg(); openTile(c, r); },
+    yes() { const f = ui.pending; ui.pending = null; closeDlg(); if (f) f(); },
+    loadSample() { ask('Replace every question on the board with the sample questions?', 'Replace them', () => { const d = DEFAULT(config.theme); mediaRefs(config).forEach(m => MDB.del(m.id)); config.cats = d.cats; config.final = { ...d.final, on: config.final.on, seconds: config.final.seconds }; saveCfg(); render(); }); },
+    clearBoard() { ask('Clear every category, question and answer on the board?', 'Clear the board', () => { mediaRefs(config).forEach(m => MDB.del(m.id)); config.cats.forEach(c => { c.name = ''; c.clues = c.clues.map(blankClue); }); saveCfg(); render(); }); },
+    async exportQ() {
+      const media = {};
+      for (const m of mediaRefs(config)) { const b = await MDB.get(m.id); if (b) media[m.id] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); }); }
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...config, media }, null, 1)], { type: 'application/json' }));
       a.download = (config.title.replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'questions') + '.json'; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     },
     importQ() { $('#file').click(); },
     printKey() {
-      const cfg = config;
+      const cfg = config, m = cl => [cl.qm, cl.am].filter(Boolean).map(x => ` [${x.kind}: ${esc(x.name)}]`).join('');
       $('#printkey').innerHTML = `<h1>${esc(cfg.title)}: answer key</h1>` + cfg.cats.slice(0, cfg.cols).map(c =>
-        `<h2>${esc(c.name || 'Untitled category')}</h2><table>${c.clues.slice(0, cfg.rows).map((cl, r) => cl.q.trim()
-          ? `<tr><td>${cfg.base * (r + 1)}</td><td>${esc(cl.q)}</td><td><b>${esc(cl.a)}</b></td></tr>` : '').join('')}</table>`).join('') +
-        (cfg.final.on ? `<h2>Final question: ${esc(cfg.final.cat)}</h2><table><tr><td></td><td>${esc(cfg.final.q)}</td><td><b>${esc(cfg.final.a)}</b></td></tr></table>` : '');
+        `<h2>${esc(c.name || 'Untitled category')}</h2><table>${c.clues.slice(0, cfg.rows).map((cl, r) => cl.q.trim() || cl.qm
+          ? `<tr><td>${cfg.base * (r + 1)}</td><td>${esc(cl.q)}${m(cl)}${cl.hint.trim() ? `<br><i>Hint: ${esc(cl.hint)}</i>` : ''}</td><td><b>${esc(cl.a)}</b></td></tr>` : '').join('')}</table>`).join('') +
+        (finalOn(cfg) ? `<h2>Final question: ${esc(cfg.final.cat)}</h2><table><tr><td></td><td>${esc(cfg.final.q)}</td><td><b>${esc(cfg.final.a)}</b></td></tr></table>` : '');
       window.print();
     },
     joinRoom() { const v = ($('#joincode').value || '').toUpperCase().replace(/[^A-Z]/g, ''); if (v.length === 4) location.href = BASE + '?room=' + v; },
-    lobby() { if (!playable(config).length) return; g = newGame(); ui.undo = []; ui.wrap = ''; connect(); commit(); window.scrollTo(0, 0); },
+    lobby() {
+      if (!playable(config).length) return;
+      if (g && ui.editing) applyEdit(); else { g = newGame(); ui.undo = []; ui.wrap = ''; connect(); }
+      mediaRefs(g.cfg).forEach(m => mediaUrl(m.id)); commit(); window.scrollTo(0, 0);
+    },
+    edit() { if (g && g.phase === 'lobby') { ui.editing = true; closeDlg(); render(); window.scrollTo(0, 0); } },
 
     /* in-game menu */
     menu() { openMenu(); },
@@ -852,7 +1024,7 @@ function startHost() {
     remote() { openRemote(); },
     quit(d) {
       if (d.sure !== '1' && g.phase !== 'done') return openMenu(true);
-      disconnect(); g = null; store.del('ssq.game'); ui.undo = []; closeDlg(); render();
+      if (bus) bus.send({ t: 'bye' }); disconnect(); g = null; store.del('ssq.game'); ui.undo = []; ui.editing = false; closeDlg(); render();
     },
     kick(d) {
       if (g.cfg.mode === 'solo') { const p = g.players.find(x => x.pid === d.pid); if (p) g.sides = g.sides.filter(s => s.id !== p.side); }
@@ -860,22 +1032,35 @@ function startHost() {
     },
     sideAdj(d) { const s = side(d.id); if (!s) return; snap(); s.score += +d.n; commit(); openSide(d.id); },
     sidePicker(d) { g.picker = d.id; commit(); closeDlg(); },
-    sideDel(d) { snap(); g.sides = g.sides.filter(s => s.id !== d.id); g.players = g.players.filter(p => p.side !== d.id); if (g.picker === d.id) g.picker = g.sides[0] ? g.sides[0].id : null; closeDlg(); commit(); }
+    sideDel(d) {
+      snap(); const id = d.id, c = g.clue, f = g.final;
+      g.sides = g.sides.filter(s => s.id !== id); g.players = g.players.filter(p => p.side !== id);
+      if (g.picker === id) g.picker = g.sides[0] ? g.sides[0].id : null;
+      if (c) { c.locked = c.locked.filter(x => x !== id); if (c.won === id) c.won = null; if (c.forced === id) c.forced = null; if (c.turn === id) c.turn = g.picker;
+        if (c.buzzed === id) Object.assign(c, { buzzed: null, who: '', stage: 'read', deadline: 0, timeUp: false }); if (c.stage === 'toss' && !side(c.turn)) begin(c); }
+      if (f) { const i = f.order.indexOf(id); if (i > -1) { f.order.splice(i, 1); if (i < f.idx) f.idx--; } delete f.wagers[id]; delete f.answers[id]; }
+      closeDlg(); commit();
+    }
   });
-  const wagerOf = id => clamp(((g.final.wagers[id] || {}).amt) || 0, 0, finalMax(side(id)));
 
   /* --- which buttons the host needs right now --- */
   function controls() {
-    const c = g.clue, f = g.final, B = (l, a, k = '', hot = '', d = {}) => ({ l, a, k, hot, d });
+    const c = g.clue, f = g.final, R = g.cfg.rules, B = (l, a, k = '', hot = '', d = {}, rl = '') => ({ l, a, k, hot, d, rl });
+    const hint = () => c && g.cfg.cats[c.c].clues[c.r].hint.trim() && !c.hint ? [B('Show the hint', 'hint', 'ghost', 'H')] : [];
     if (g.phase === 'lobby') return [B('Start the game', 'startBoard', 'primary', 'Enter')];
-    if (g.phase === 'board') return tilesLeft() ? [] : [g.cfg.final.on ? B('Start the final round', 'finalStart', 'primary', 'Enter') : B('Show the winners', 'finish', 'primary', 'Enter')];
-    if (g.phase === 'clue') switch (c.stage) {
-      case 'surprise': return [B('Show the question', 'clueShow', 'primary', 'Enter')];
-      case 'read': return [B('Open buzzers', 'open', 'primary', 'Space'), B('Skip to the answer', 'revealNow', 'ghost', 'A')];
-      case 'open': return [...g.sides.filter(eligible).map(s => B('Buzz in ' + s.name, 'buzzSide', 'side', '', { id: s.id })), B('Nobody knows, show the answer', 'revealNow', 'ghost', 'A')];
-      case 'answering': return [B('Correct', 'judge', 'good', 'C', { ok: '1' }), B('Wrong', 'judge', 'bad', 'X', { ok: '0' }), B('Undo the buzz', 'cancelBuzz', 'ghost')];
-      case 'target': return [...g.sides.filter(s => s.id !== c.won).map(s => B(s.name, 'target', '', '', { id: s.id })), B(c.sup === 'swap' ? 'Keep my score' : 'Skip the steal', 'target', 'ghost', '', { id: '' })];
-      case 'revealed': return [B('Back to the board', 'back', 'primary', 'Enter')];
+    if (g.phase === 'first') return [...g.sides.map(s => B(s.name, 'first', 'side', '', { id: s.id }, s.name + ' goes first')), B('🎲 Pick at random', 'first', 'primary', 'Enter', { id: '' })];
+    if (g.phase === 'board') return tilesLeft() ? [] : [finalOn(g.cfg) ? B('Start the final round', 'finalStart', 'primary', 'Enter') : B('Show the winners', 'finish', 'primary', 'Enter')];
+    if (g.phase === 'clue') {
+      const t = side(c.turn);
+      switch (c.stage) {
+        case 'surprise': return [B('Show the question', 'clueShow', 'primary', 'Enter')];
+        case 'toss': return [B(`${t.name} keeps it`, 'toss', 'primary', 'Enter', { id: '' }), ...g.sides.filter(s => s.id !== c.turn).map(s => B(s.name, 'toss', 'side', '', { id: s.id }, 'Toss it to ' + s.name)), ...hint()];
+        case 'read': return [B(turnStart(c) ? (R.answerSecs ? `Start ${t.name}’s ${R.answerSecs} seconds` : `${t.name} answers`) : c.steal ? 'Open buzzers for a steal' : 'Open buzzers', 'open', 'primary', 'Space'), ...hint(), B('Show the answer', 'revealNow', 'ghost', 'A')];
+        case 'open': return [...g.sides.filter(eligible).map(s => B(s.name, 'buzzSide', 'side', '', { id: s.id }, 'Buzz in ' + s.name)), ...hint(), B('Nobody knows, show the answer', 'revealNow', 'ghost', 'A')];
+        case 'answering': return [B('Correct', 'judge', 'good', 'C', { ok: '1' }), B('Wrong', 'judge', 'bad', 'X', { ok: '0' }), ...(R.answerSecs ? [B('Out of time', 'timeout', c.timeUp ? 'bad' : 'ghost', 'T')] : []), ...hint(), ...(c.free ? [B('Undo the buzz', 'cancelBuzz', 'ghost')] : [])];
+        case 'target': return [...g.sides.filter(s => s.id !== c.won).map(s => B(s.name, 'target', 'side', '', { id: s.id }, 'Take from ' + s.name)), B('Skip the steal', 'target', 'ghost', '', { id: '' })];
+        case 'revealed': return [B('Back to the board', 'back', 'primary', 'Enter')];
+      }
     }
     if (g.phase === 'final') {
       const showA = B(f.showA ? 'Hide the correct answer' : 'Show the correct answer', 'finalShowA', 'ghost', 'A');
@@ -886,13 +1071,21 @@ function startHost() {
     return [B('Play again', 'rematch', 'primary'), B('Back to setup', 'quit', 'ghost')];
   }
   const dataAttrs = d => Object.entries(d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
+  /* The big buttons, drawn on whatever card is showing. */
+  function acts(label = '', extra = '') {
+    const cs = controls(), sides = cs.filter(b => b.k === 'side').length;
+    if (!cs.length && !extra) return '';
+    return `<div class="acts${sides > 8 ? ' many' : ''}">${label ? `<span class="lbl">${label}</span>` : ''}${cs.map(b =>
+      `<button class="btn ${b.k}"${b.k === 'side' && side(b.d.id) ? ` style="--c:${side(b.d.id).color}"` : ''} data-act="${b.a}"${dataAttrs(b.d)}${b.a === 'startBoard' && !g.sides.length ? ' disabled' : ''}>${esc(b.l)}${b.hot ? `<kbd>${b.hot}</kbd>` : ''}</button>`).join('')}${extra}</div>`;
+  }
 
   /* --- keyboard --- */
   document.addEventListener('keydown', e => {
-    if (!g || dlg.open || e.target.closest('input,textarea,select')) return;
+    if (!g || ui.editing || dlg.open || e.target.closest('input,textarea,select')) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return ACT.undo(); }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key === ' ' ? 'Space' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    if (k === 'P' && app.querySelector('.mslot video, .mslot audio')) { e.preventDefault(); return ACT.media(); }
     if (g.clue && g.clue.stage === 'open' && /^[1-9]$/.test(k)) { const s = g.sides[+k - 1]; if (s) ACT.buzzSide({ id: s.id }); return; }
     const b = controls().find(x => x.hot === k);
     if (b) { e.preventDefault(); ACT[b.a](b.d); }
@@ -905,40 +1098,68 @@ function startHost() {
     if (b[0] === 'c') { setPath(config, b.slice(2), v); saveCfg(); if (el.dataset.re != null) render(); }
     else if (g) { setPath(g, b.slice(2), v); store.set('ssq.game', g); sync(); }
   });
-  $('#file').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
-    f.text().then(t => { config = normalize(JSON.parse(t)); ui.importErr = false; saveCfg(); render(); }).catch(() => { ui.importErr = true; render(); });
-    e.target.value = '';
+  $('#file').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const s = JSON.parse(await f.text());
+      for (const [id, data] of Object.entries(s.media || {})) await MDB.put(id, await (await fetch(data)).blob());
+      config = normalize(s); ui.msg = ''; saveCfg();
+    } catch { ui.msg = 'That file could not be read. Choose a file saved from this page.'; }
+    render();
   });
-  dlg.addEventListener('close', () => { ui.tile = null; render(); });
+  $('#mfile').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f || !ui.tile) return;
+    const { c, r } = ui.tile, cl = config.cats[c].clues[r], kind = mediaKind(f.type || '');
+    if (!kind) ui.msg = 'Choose a picture, a video or a sound file.';
+    else if (f.size > 80 * 1024 * 1024) ui.msg = 'That file is over 80 MB. Trim it or pick a smaller one.';
+    else try {
+      const id = uid() + uid(); await MDB.put(id, f); if (cl[ui.mtarget]) MDB.del(cl[ui.mtarget].id);
+      cl[ui.mtarget] = { id, kind, name: f.name.slice(0, 80) }; ui.msg = ''; saveCfg();
+    } catch { ui.msg = 'This browser would not save the file. It may be out of storage space.'; }
+    openTile(c, r);
+  });
+  dlg.addEventListener('close', () => { ui.tile = null; ui.pending = null; render(); });
   function closeDlg() { if (dlg.open) dlg.close(); }
   function showDlg(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }
+  function ask(text, yes, fn) { ui.pending = fn; showDlg(`<div class="dl"><h3>Are you sure?</h3><p>${esc(text)}</p><div class="row"><button class="btn" data-act="closeDlg">Cancel</button><button class="btn bad" data-act="yes">${esc(yes)}</button></div></div>`); }
 
-  /* final-round countdown lives outside render so nothing flickers */
+  /* clocks live outside render so nothing flickers */
   setInterval(() => {
     const f = g && g.final;
     if (!f || g.phase !== 'final' || f.stage !== 'question' || f.closed) return;
     f.left = Math.max(0, f.left - 1);
     const t = $('#tleft'); if (t) t.textContent = f.left;
-    if (f.left === 0) { f.closed = true; sfx.wrong(); commit(); } else store.set('ssq.game', g);
+    if (f.left === 0) { f.closed = true; f.closedAt = Date.now(); sfx.time(); commit(); } else store.set('ssq.game', g);
   }, 1000);
+  setInterval(() => {
+    const c = g && g.clue; if (!c || c.stage !== 'answering' || !c.deadline) return;
+    const left = secsLeft(c), t = $('#clock'); if (t && !c.timeUp) t.textContent = left;
+    if (left === 0 && !c.timeUp) { c.timeUp = true; sfx.time(); commit(); }
+  }, 200);
 
   /* --- dialogs --- */
   function openTile(c, r) {
     ui.tile = { c, r }; const cl = config.cats[c].clues[r], m = config.sur.mode;
     const opt = (v, l) => `<option value="${v}"${cl.sup === v ? ' selected' : ''}>${l}</option>`;
+    const mrow = (f, what) => { const x = cl[f];
+      return `<div class="mrow">${x ? `<span class="mchip">${x.kind === 'image' && MURL.get(x.id) ? `<img src="${MURL.get(x.id)}" alt="">` : MEDIA_ICON[x.kind]}<span>${esc(x.name)}</span><button class="x" data-act="mediaDel" data-f="${f}" aria-label="Remove file">×</button></span>` : ''}
+        <button class="btn small" data-act="mediaAdd" data-f="${f}">${x ? 'Replace the file' : `Add a picture, video or sound to the ${what}`}</button></div>`; };
+    [cl.qm, cl.am].filter(x => x && !MURL.has(x.id)).forEach(x => mediaUrl(x.id).then(u => { if (u && ui.tile && ui.tile.c === c && ui.tile.r === r) openTile(c, r); }));
     showDlg(`<div class="dl">
       <h3><span class="tag" style="background:var(--pine-700);color:var(--snow)">${config.base * (r + 1)}</span>
         <input type="text" style="flex:1;min-width:0" data-bind="c:cats.${c}.name" value="${esc(config.cats[c].name)}" placeholder="Category name" aria-label="Category name"></h3>
       <label class="field">Question<textarea rows="3" data-bind="c:cats.${c}.clues.${r}.q" placeholder="Leave blank to drop this ${TH().tile} from the board">${esc(cl.q)}</textarea></label>
+      ${mrow('qm', 'question')}
       <label class="field">Answer<input type="text" data-bind="c:cats.${c}.clues.${r}.a" value="${esc(cl.a)}"></label>
-      ${m === 'manual' ? `<label class="field">Surprise hidden in this ${TH().tile}<select data-bind="c:cats.${c}.clues.${r}.sup">
-        ${opt('', 'None')}${['double', 'steal', 'swap'].map(k => opt(k, sur(k).icon + ' ' + sur(k).name)).join('')}
-        ${opt('nice', '🎁 ' + TH().groups.nice[1])}${GROUPS.nice.map(k => opt(k, sur(k).icon + ' ' + sur(k).name)).join('')}
-        ${opt('naughty', '🎲 ' + TH().groups.naughty[1])}${GROUPS.naughty.map(k => opt(k, sur(k).icon + ' ' + sur(k).name)).join('')}
-      </select></label>` : `<p>${m === 'random' ? 'Surprises are hidden at random when the game starts.' : 'Surprises are turned off.'}</p>`}
+      ${mrow('am', 'answer')}
+      <label class="field">Hint (optional, you choose when to show it)<input type="text" data-bind="c:cats.${c}.clues.${r}.hint" value="${esc(cl.hint)}"></label>
+      ${ui.msg ? `<p class="warn">${esc(ui.msg)}</p>` : ''}
+      ${m === 'manual' ? `<label class="field">Surprise hidden in this ${TH().tile}<select data-bind="c:cats.${c}.clues.${r}.sup">${opt('', 'None')}${SUR_KEYS.map(k => opt(k, sur(k).icon + ' ' + sur(k).name)).join('')}</select></label>`
+        : `<p>${m === 'random' ? 'Surprises are hidden at random when the game starts.' : 'Surprises are turned off.'}</p>`}
+      <p>Uploaded files play on this screen only and are saved in this browser. “Save questions to a file” packs them in.</p>
       <div class="row"><span class="row"><button class="btn small" data-act="tileNav" data-d="-1">Previous</button><button class="btn small" data-act="tileNav" data-d="1">Next</button></span>
         <button class="btn primary" data-act="closeDlg">Done</button></div></div>`);
+    ui.msg = '';
   }
   function openMenu(sure) {
     showDlg(`<div class="dl"><h3>Game menu</h3>
@@ -947,16 +1168,17 @@ function startHost() {
       <button class="btn" data-act="sound">Sound effects: ${ui.sound ? 'on' : 'off'}</button>
       <button class="btn" data-act="full">Full screen</button>
       ${Object.keys(THEMES).filter(k => k !== THEME).map(k => `<button class="btn" data-act="theme" data-m="${k}">Switch to the ${THEMES[k].label} theme</button>`).join('')}
-      ${g.cfg.final.on && ['board', 'clue'].includes(g.phase) ? '<button class="btn" data-act="finalStart">Skip to the final round</button>' : ''}
+      ${g.phase === 'lobby' ? '<button class="btn" data-act="edit">Edit the questions and rules</button>' : ''}
+      ${finalOn(g.cfg) && ['board', 'clue'].includes(g.phase) ? '<button class="btn" data-act="finalStart">Skip to the final round</button>' : ''}
       ${g.phase !== 'done' && g.phase !== 'lobby' ? '<button class="btn" data-act="finish">End the game and show the winners</button>' : ''}
-      ${sure ? '<button class="btn bad" data-act="quit" data-sure="1">Yes, quit and lose this game</button>' : '<button class="btn" data-act="quit">Quit to setup</button>'}
-      <p>Shortcuts: Space opens buzzers, C correct, X wrong, A shows the answer, Enter continues, 1 to 9 buzz a ${g.cfg.mode === 'teams' ? 'team' : 'player'} in, Ctrl+Z undoes.</p>
+      ${sure ? '<button class="btn bad" data-act="quit" data-sure="1">Yes, quit and close this room</button>' : '<button class="btn" data-act="quit">Quit to setup</button>'}
+      <p>Shortcuts: Space opens buzzers, C correct, X wrong, T out of time, H hint, A shows the answer, P plays a video or sound, Enter continues, 1 to 9 buzz a ${g.cfg.mode === 'teams' ? 'team' : 'player'} in, Ctrl+Z undoes. Tap a score to change it.</p>
       <div class="row"><span></span><button class="btn primary" data-act="closeDlg">Close</button></div></div>`);
   }
   function openRemote() {
     const u = remoteUrl();
     showDlg(`<div class="dl"><h3>Host remote</h3>
-      <p>Scan this with your own phone. It shows you each answer and lets you run the game without touching this screen. Keep it away from the players.</p>
+      <p>Scan this with your own phone. It shows you each answer and has every host button, so you can run the game from anywhere in the room. Keep it away from the players.</p>
       <div class="qr" style="width:220px;margin:0 auto">${qrSvg(u)}</div>
       <p style="word-break:break-all;font-size:.85rem">${esc(u)}</p>
       <div class="row"><span></span><button class="btn primary" data-act="closeDlg">Done</button></div></div>`);
@@ -973,21 +1195,29 @@ function startHost() {
   }
 
   /* --- views --- */
-  function render() { applyTheme(g ? g.cfg.theme : config.theme); document.title = (g ? g.cfg.title : config.title) || 'Jeoparty'; paint(app, g ? viewGame() : viewSetup()); }
+  function render() {
+    const setup = !g || ui.editing;
+    applyTheme(setup ? config.theme : g.cfg.theme); document.title = (setup ? config.title : g.cfg.title) || 'Jeoparty';
+    const was = playingNow();
+    paint(app, setup ? viewSetup() : viewGame()); mountMedia(was); fitText();
+  }
 
   function viewSetup() {
-    const c = config, T = TH(), n = playable(c).length, total = c.cols * c.rows;
-    const seg = (act, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-act="${act}" data-m="${v}">${l}</button>`).join('')}</div>`;
+    const c = config, T = TH(), R = c.rules, n = playable(c).length, total = c.cols * c.rows, who = c.mode === 'teams' ? 'team' : 'player';
+    const seg = (act, cur, opts, extra = '') => `<div class="seg">${opts.map(([v, l, dis]) => `<button class="${String(cur) === String(v) ? 'on' : ''}" data-act="${act}" data-m="${v}"${extra}${dis ? ' disabled' : ''}>${l}</button>`).join('')}</div>`;
     const sel = (bind, cur, opts) => `<select data-bind="c:${bind}" data-num data-re>${opts.map(([v, l]) => `<option value="${v}"${+cur === +v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    const yn = (k, dis) => seg('rule', R[k] ? 1 : 0, [[0, 'No', dis], [1, 'Yes', dis]], ` data-k="${k}"`);
     const placed = playable(c).filter(k => { const [a, b] = k.split('-'); return c.cats[a].clues[b].sup; }).length;
+    const nums = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => [a + i, String(a + i)]);
     return `<main class="setup">
     <header class="mast">
+      ${g ? `<div class="editing">You are editing the game in room ${g.room}. Players stay connected while you make changes.</div>` : ''}
       <input class="titlein" id="b-title" data-bind="c:title" value="${esc(c.title)}" maxlength="60" aria-label="Game title">
       <p>${T.blurb}</p>
       <div class="row"><b>Theme</b>${seg('theme', c.theme, Object.entries(THEMES).map(([k, t]) => [k, t.icon + ' ' + t.label]))}</div>
-      <div class="joinbox">Here to play, not host?
-        <input id="joincode" maxlength="4" placeholder="CODE" aria-label="Room code" autocapitalize="characters" autocomplete="off">
-        <button class="btn small primary" data-act="joinRoom">Join the game</button></div>
+      ${g ? '' : `<div class="joinbox">Here to play, not host?
+        <input id="joincode" maxlength="4" placeholder="CODE" aria-label="Room code" autocapitalize="characters" autocomplete="off" data-enter="joinRoom">
+        <button class="btn small primary" data-act="joinRoom">Join the game</button></div>`}
     </header>
     <div class="sheet">
       <section>
@@ -1005,21 +1235,36 @@ function startHost() {
           <button class="btn small" data-act="addSolo">Add a player without a phone</button>`}
       </section>
       <section>
-        <h2>The board</h2>
-        <p class="hint">Click a ${T.tile} to write its question and answer. Blank ones are dropped from the board. Your work saves in this browser as you type.</p>
+        <h2>House rules</h2>
+        <p class="hint">Four questions decide how your game plays. The box underneath spells out the result, and the lobby shows it to the players.</p>
+        <div class="rule r1"><b>Who gets to answer?</b>${seg('rule', R.order, [['buzz', 'First to buzz'], ['turns', `${c.mode === 'teams' ? 'Teams' : 'Players'} take turns`]], ' data-k="order"')}
+          <small>${R.order === 'turns' ? `Each ${who} in turn picks a ${T.tile} and answers it. After a miss you decide when to open the buzzers so the others can steal.` : `Everyone races to buzz in. Whoever answers right picks the next ${T.tile}.`}</small></div>
+        <div class="rule"><b>Do wrong answers lose points?</b>${yn('wrongCost')}
+          <small>${R.wrongCost ? 'A wrong answer takes the question’s points off the score. Scores can go below zero.' : 'A wrong answer costs nothing.'}</small></div>
+        <div class="rule"><b>Does running out of time lose points?</b>${yn('timeoutCost', !R.answerSecs)}
+          <small>${!R.answerSecs ? 'Set a time limit below to use this rule.' : R.timeoutCost ? 'Running out of time takes the question’s points off the score.' : 'Running out of time counts as a miss but costs nothing.'}</small></div>
+        <div class="rule"><b>Can a ${who} try again after a miss?</b>${yn('retry')}
+          <small>${R.retry ? `A ${who} that misses can buzz back in on the same question.` : `One try per question. A ${who} that misses sits out until the next question.`}</small></div>
         <div class="opts">
-          <label>Categories ${sel('cols', c.cols, [[3, '3'], [4, '4'], [5, '5'], [6, '6']])}</label>
-          <label>Questions in each ${sel('rows', c.rows, [[3, '3'], [4, '4'], [5, '5']])}</label>
+          <label>Time to answer ${sel('rules.answerSecs', R.answerSecs, [[0, 'No limit'], [5, '5 seconds'], [10, '10 seconds'], [15, '15 seconds'], [20, '20 seconds'], [30, '30 seconds'], [45, '45 seconds'], [60, '60 seconds']])}</label>
+          ${R.order === 'buzz' ? `<label>Buzzers open <select data-bind="c:rules.autoOpen" data-re><option value=""${R.autoOpen ? '' : ' selected'}>when I finish reading</option><option value="1"${R.autoOpen ? ' selected' : ''}>as soon as the question shows</option></select></label>` : ''}
+        </div>
+        <div class="summary"><b>How this game plays</b><ul>${rulesText(c).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      </section>
+      <section>
+        <h2>The board</h2>
+        <p class="hint">Click a ${T.tile} to write its question, answer and hint, or to add a picture, video or sound. Blank ones are dropped from the board. Your work saves in this browser as you type.</p>
+        <div class="opts">
+          <label>Categories ${sel('cols', c.cols, nums(3, MAXC))}</label>
+          <label>Questions in each ${sel('rows', c.rows, nums(3, MAXR))}</label>
           <label>Points ${sel('base', c.base, [[100, `100 to ${100 * c.rows}`], [200, `200 to ${200 * c.rows}`]])}</label>
-          <label>Buzzers open <select data-bind="c:autoOpen" data-re>
-            <option value=""${c.autoOpen ? '' : ' selected'}>when I finish reading (Space)</option><option value="1"${c.autoOpen ? ' selected' : ''}>as soon as the question shows</option></select></label>
         </div>
         <div class="egrid" style="--cols:${c.cols}">
           ${c.cats.slice(0, c.cols).map((cat, i) => `<input class="ecat p${i}" id="b-cat-${i}" data-bind="c:cats.${i}.name" value="${esc(cat.name)}" maxlength="40" placeholder="Category ${i + 1}" aria-label="Category ${i + 1}">`).join('')}
-          ${Array.from({ length: c.rows }, (_, r) => c.cats.slice(0, c.cols).map((cat, i) => { const cl = cat.clues[r];
-            return `<button class="ecell${cl.q.trim() ? '' : ' blank'}" data-act="editTile" data-c="${i}" data-r="${r}">
-              <b>${c.base * (r + 1)}<i style="font-style:normal">${c.sur.mode === 'manual' && cl.sup ? (SUR[cl.sup] ? sur(cl.sup).icon : cl.sup === 'nice' ? '🎁' : '🎲') : ''}</i></b>
-              <span>${cl.q.trim() ? esc(cl.q) : 'Add a question'}</span></button>`; }).join('')).join('')}
+          ${Array.from({ length: c.rows }, (_, r) => c.cats.slice(0, c.cols).map((cat, i) => { const cl = cat.clues[r], has = cl.q.trim() || cl.qm;
+            return `<button class="ecell${has ? '' : ' blank'}" data-act="editTile" data-c="${i}" data-r="${r}">
+              <b>${c.base * (r + 1)}<i>${[cl.qm, cl.am].filter(Boolean).map(x => MEDIA_ICON[x.kind]).join('')}${cl.hint.trim() ? '💡' : ''}${c.sur.mode === 'manual' && cl.sup ? sur(cl.sup).icon : ''}</i></b>
+              <span>${has ? esc(cl.q || cl.qm.name) : 'Add a question'}</span></button>`; }).join('')).join('')}
         </div>
         <div class="row" style="margin-top:14px">
           <button class="btn small" data-act="exportQ">Save questions to a file</button>
@@ -1028,16 +1273,17 @@ function startHost() {
           <button class="btn small ghost" data-act="loadSample">Load the sample questions</button>
           <button class="btn small ghost" data-act="clearBoard">Clear the board</button>
         </div>
-        ${ui.importErr ? '<p class="warn">That file could not be read. Choose a file saved from this page.</p>' : ''}
+        ${ui.msg && !dlg.open ? `<p class="warn">${esc(ui.msg)}</p>` : ''}
       </section>
       <section>
         <h2>Surprises</h2>
-        <p class="hint">Surprises are hidden in some ${T.tiles} and go off when one is picked. Most of them help whoever is behind.</p>
+        <p class="hint">Surprises are hidden in some ${T.tiles} and go off when one is picked.</p>
         ${seg('surMode', c.sur.mode, [['random', 'Hide them at random'], ['manual', 'I’ll place them myself'], ['off', 'No surprises']])}
-        ${c.sur.mode === 'random' ? `<div class="opts"><label>How many <select data-bind="c:sur.count" data-num>${Array.from({ length: 12 }, (_, i) => `<option${c.sur.count === i + 1 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
-          <div class="checks">${randomTypes().map(([k, l]) => `<label><input type="checkbox" data-bind="c:sur.types.${k}"${c.sur.types[k] ? ' checked' : ''}> ${l}</label>`).join('')}</div>` : ''}
+        ${c.sur.mode === 'random' ? `<div class="opts"><label>How many <select data-bind="c:sur.count" data-num data-re>${Array.from({ length: 16 }, (_, i) => `<option${c.sur.count === i + 1 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
+          <div class="checks">${SUR_KEYS.map(k => `<label><input type="checkbox" data-bind="c:sur.types.${k}" data-re${c.sur.types[k] ? ' checked' : ''}> ${sur(k).icon} ${sur(k).name}</label>`).join('')}</div>
+          ${!SUR_KEYS.some(k => c.sur.types[k]) ? '<p class="warn">Tick at least one kind, or no surprises will be hidden.</p>' : c.sur.count > n / 2 && n ? `<p class="warn">That is ${Math.min(c.sur.count, n)} surprises on ${n} ${T.tiles}, so most picks will be a surprise.</p>` : ''}` : ''}
         ${c.sur.mode === 'manual' ? `<p class="hint" style="margin-top:14px">Open a ${T.tile} on the board above and choose its surprise. ${placed} placed so far.</p>` : ''}
-        ${c.sur.mode !== 'off' ? `<ul class="legend">${Object.keys(SUR).map(sur).map(s => `<li><span>${s.icon}</span><b>${s.name}</b><small>${s.what}</small></li>`).join('')}</ul>` : ''}
+        ${c.sur.mode !== 'off' ? `<ul class="legend">${SUR_KEYS.map(sur).map(s => `<li><span>${s.icon}</span><b>${s.name}</b><small>${s.what}</small></li>`).join('')}</ul>` : ''}
       </section>
       <section>
         <h2>Final question</h2>
@@ -1045,119 +1291,134 @@ function startHost() {
         <label class="row" style="font-weight:700"><input type="checkbox" data-bind="c:final.on" data-re${c.final.on ? ' checked' : ''}> Play a final question</label>
         ${c.final.on ? `<div class="opts" style="align-items:start">
           <label style="flex:1 1 220px">Category<input id="b-fcat" data-bind="c:final.cat" value="${esc(c.final.cat)}" maxlength="50"></label>
-          <label style="flex:3 1 380px">Question<input id="b-fq" data-bind="c:final.q" value="${esc(c.final.q)}"></label>
+          <label style="flex:3 1 380px">Question<input id="b-fq" data-bind="c:final.q" data-re value="${esc(c.final.q)}"></label>
           <label style="flex:1 1 200px">Answer<input id="b-fa" data-bind="c:final.a" value="${esc(c.final.a)}"></label>
           <label>Seconds to answer<select data-bind="c:final.seconds" data-num>${[15, 20, 30, 45, 60, 90].map(s => `<option${c.final.seconds === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
         </div>` : ''}
       </section>
       <div class="startbar">
-        <button class="btn primary" data-act="lobby"${n ? '' : ' disabled'}>Open the lobby</button>
-        <span class="${n ? '' : 'warn'}">${n ? `${n} of ${total} ${T.tiles} have a question.` : 'Write at least one question to start.'}</span>
+        <button class="btn primary" data-act="lobby"${n ? '' : ' disabled'}>${g ? 'Save and go back to the lobby' : 'Open the lobby'}</button>
+        <span class="${n ? '' : 'warn'}">${n ? `${n} of ${total} ${T.tiles} have a question.` : 'Write at least one question to start.'}
+          ${c.final.on && !c.final.q.trim() ? '<span class="warn">The final question is blank, so the game will skip it.</span>' : ''}</span>
       </div>
     </div></main>`;
   }
 
   function viewGame() {
     const cfg = g.cfg, c = g.clue, short = joinUrl().replace(/^https?:\/\//, '').replace(/\?.*/, '');
-    const ctrls = controls().filter(b => b.k !== 'side');
-    const stage = { lobby: viewLobby, board: viewBoard, clue: viewClue, final: viewFinal, done: viewDone }[g.phase]();
+    const stage = { lobby: viewLobby, first: viewFirst, board: viewBoard, clue: viewClue, final: viewFinal, done: viewDone }[g.phase]();
     const connTxt = ui.conn === 'on' ? `${g.players.length} phone${g.players.length === 1 ? '' : 's'} in` : ui.conn === 'off' ? 'Phone buzzers offline' : 'Connecting phones';
-    const hint = g.phase === 'clue' && c.stage === 'open' ? `Tap a ${cfg.mode === 'teams' ? 'team' : 'player'} below to buzz them in by hand.`
-      : g.phase === 'board' && tilesLeft() ? `${side(g.picker) ? esc(side(g.picker).name) + ' picks a ' + TH().tile + '.' : 'Pick a ' + TH().tile + '.'}`
-      : g.phase === 'lobby' && !g.sides.length ? 'Waiting for the first player to join.' : '';
     return `<div class="game">
       <header class="top">
         <div class="brand">${esc(cfg.title)}</div>
         ${g.phase !== 'lobby' && g.phase !== 'done' ? `<div class="joinhint">Join at ${esc(short)} with code <b>${g.room}</b></div>` : ''}
-        <div class="topbtns"><span class="conn ${ui.conn}"><i></i>${connTxt}</span><button class="btn small" data-act="menu">Menu</button></div>
+        <div class="topbtns"><span class="conn ${ui.conn}"><i></i>${connTxt}</span>
+          <button class="btn small ghost" data-act="undo"${ui.undo.length ? '' : ' disabled'}>Undo</button><button class="btn small" data-act="menu">Menu</button></div>
       </header>
       <section class="stage">${stage}</section>
       <footer class="scores${g.sides.length > 8 ? ' many' : ''}">${g.sides.map(s => {
-        const cls = c && c.buzzed === s.id ? ' buzzed' : c && !eligible(s) && c.stage !== 'revealed' && c.stage !== 'target' ? ' out' : c && (c.stage === 'open' || (c.stage === 'target' && s.id !== c.won)) ? ' can' : '';
-        return `<button class="chip${cls}" style="--c:${s.color}" data-act="chip" data-id="${s.id}" aria-label="${esc(s.name)}, ${s.score} points">
-          ${g.phase === 'board' && g.picker === s.id ? '<small>picks next</small>' : ''}${c && c.frozen.includes(s.id) ? '<small>' + TH().frozen + '</small>' : ''}
-          <i class="bauble"></i><span class="nm">${esc(s.name)}</span><span class="sc">${fmt(s.score)}</span></button>`; }).join('')}</footer>
-      <nav class="hostbar">${ctrls.map(b => `<button class="btn ${b.k}" data-act="${b.a}"${dataAttrs(b.d)}${b.a === 'startBoard' && !g.sides.length ? ' disabled' : ''}>${esc(b.l)}${b.hot ? `<kbd>${b.hot}</kbd>` : ''}</button>`).join('')}
-        ${hint ? `<span class="note">${hint}</span>` : ''}</nav>
+        const cls = c && c.buzzed === s.id ? ' buzzed' : c && !eligible(s) && !['revealed', 'target'].includes(c.stage) ? ' out' : '';
+        const tag = (g.phase === 'board' && g.picker === s.id) ? (cfg.rules.order === 'turns' ? 'their turn' : 'picks next') : '';
+        return `<button class="chip${cls}" style="--c:${s.color}" data-act="chip" data-id="${s.id}" aria-label="${esc(s.name)}, ${s.score} points. Change the score">
+          ${tag ? `<small>${tag}</small>` : ''}<i class="bauble"></i><span class="nm">${esc(s.name)}</span><span class="sc">${fmt(s.score)}</span></button>`; }).join('')}</footer>
     </div>`;
   }
 
   function viewLobby() {
     const u = joinUrl(), short = u.replace(/^https?:\/\//, '').replace(/\?.*/, ''), teams = g.cfg.mode === 'teams', qr = qrSvg(u);
     const who = sid => g.players.filter(p => p.side === sid);
-    return `<div class="lobby">
+    return `<div class="lobby onpine">
       ${qr ? `<div class="qr">${qr}</div>` : '<div></div>'}
       <div>
         <h2>Grab your phone and join</h2>
-        <p class="how">Scan the code, or go to ${esc(short)} and enter room code <b>${g.room}</b></p>
-        ${location.protocol === 'file:' ? '<p class="how" style="color:var(--gold)">Phones can only join once this page is on the web (GitHub Pages). Until then you can still play by tapping names to buzz.</p>' : ''}
+        <p class="how">${qr ? 'Scan the code, or go' : 'Go'} to ${esc(short)} and enter room code <b>${g.room}</b></p>
+        ${location.protocol === 'file:' ? '<p class="how" style="color:var(--gold)">Phones can only join once this page is on the web (GitHub Pages). Until then the host picks who buzzed on the question card.</p>' : ''}
+        ${acts('', '<button class="btn" data-act="remote">Host remote</button><button class="btn ghost" data-act="edit">Edit the game</button>')}
+        <p class="tip">Answers stay hidden on this screen until you reveal them. To see them while you host, open “Host remote” and scan it with your own phone, or print the answer key from setup.${g.sides.length ? '' : ' Waiting for the first player to join.'}</p>
         <div class="roster">${g.sides.map(s => `<div style="--c:${s.color}"><h4>${esc(s.name)}</h4>${teams
           ? (who(s.id).map(p => `<span>${esc(p.name)}<button class="x" data-act="kick" data-pid="${esc(p.pid)}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('') || '<em>Nobody yet</em>')
           : (who(s.id).length ? `<span>on their phone<button class="x" data-act="kick" data-pid="${esc(who(s.id)[0].pid)}" aria-label="Remove ${esc(s.name)}">×</button></span>` : '<em>no phone, host buzzes for them</em>')}</div>`).join('')
           || '<em style="color:var(--soft3)">Players show up here as they join.</em>'}</div>
+        <div class="houserules"><b>House rules</b><ul>${rulesText(g.cfg).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
       </div></div>`;
   }
 
+  function viewFirst() {
+    return `<div class="first onpine"><h2>Who goes first?</h2>${acts(g.cfg.rules.order === 'turns' ? 'They pick first, then turns go in the order shown below.' : `They pick the first ${TH().tile}.`)}</div>`;
+  }
+
   function viewBoard() {
-    const cfg = g.cfg;
-    return `<div class="board" style="--cols:${cfg.cols};--rows:${cfg.rows}">
+    const cfg = g.cfg, left = tilesLeft();
+    return `<div class="boardwrap"><div class="board" style="--cols:${cfg.cols};--rows:${cfg.rows}${left ? '' : ';opacity:.35'}">
       ${cfg.cats.slice(0, cfg.cols).map(c => `<div class="cat">${esc(c.name || '')}</div>`).join('')}
       ${Array.from({ length: cfg.rows }, (_, r) => cfg.cats.slice(0, cfg.cols).map((cat, c) => {
         const k = key(c, r), u = g.used[k];
-        if (!cat.clues[r].q.trim()) return '<div class="gift none"></div>';
+        if (!(cat.clues[r].q.trim() || cat.clues[r].qm)) return '<div class="gift none"></div>';
         if (u) return `<div class="gift used" style="--c:${u.by && side(u.by) ? side(u.by).color : 'transparent'}"><i></i></div>`;
         return `<button class="gift p${c}" data-act="pick" data-c="${c}" data-r="${r}" aria-label="${esc(cat.name)} for ${val(r)}"><span class="tag">${val(r)}</span></button>`;
-      }).join('')).join('')}</div>`;
+      }).join('')).join('')}</div>
+      ${left ? '' : `<div class="boardend onpine"><h2>The board is cleared</h2>${acts()}</div>`}</div>`;
   }
 
   function viewClue() {
     const c = g.clue, cfg = g.cfg, cl = cfg.cats[c.c].clues[c.r], s = sur(c.sup), fresh = ui.wrap !== c.k; ui.wrap = c.k;
-    let mid, status = '';
-    if (c.stage === 'surprise') mid = `<div class="supbig">${s.icon}</div><div class="supname ${s.kind}">${s.name}</div><p class="supnote">${esc(c.note)}</p>`;
+    const chip = x => x ? `<span class="who" style="--c:${x.color}">${esc(x.name)}</span>` : '';
+    const missed = c.miss ? `<span class="dim">${esc(c.miss.name)} ${c.miss.kind === 'wrong' ? 'missed' : 'ran out of time'}${c.miss.cost ? ` and lost ${fmt(c.miss.cost)}` : ''}.</span>` : '';
+    let mid, status = '', label = '';
+    if (c.stage === 'surprise') mid = `<div class="supbig">${s.icon}</div><div class="supname">${s.name}</div><p class="supnote">${esc(c.note)}</p>`;
     else {
-      const w = side(c.won);
-      mid = `${s ? `<div class="supline ${s.kind}">${s.icon} ${s.name}: ${esc(c.note)}</div>` : ''}
-        <p class="q${cl.q.length > 110 ? ' long' : ''}">${esc(cl.q)}</p>
+      const w = side(c.won), t = side(c.turn), m = c.stage === 'revealed' && cl.am ? cl.am : cl.qm;
+      mid = `${s ? `<div class="supline">${s.icon} ${s.name}: ${esc(c.note)}</div>` : ''}
+        ${cl.q.trim() ? `<p class="q${cl.q.length > 110 ? ' long' : ''}">${esc(cl.q)}</p>` : ''}
+        ${m ? `<div class="mslot ${m.kind}" data-mid="${m.id}" data-kind="${m.kind}"></div>` : ''}
+        ${c.hint && c.stage !== 'revealed' ? `<p class="hintline">Hint: ${esc(cl.hint)}</p>` : ''}
         ${c.stage === 'revealed' ? `<p class="a"><small>Answer</small>${esc(cl.a)}</p>` : ''}`;
-      if (c.stage === 'read') status = '<span class="dim">Buzzers are closed</span>';
-      if (c.stage === 'open') status = `<i class="live"></i>Buzzers are open${c.locked.length ? `<span class="dim">${esc(list(c.locked.map(id => side(id) ? side(id).name : '')))} already missed</span>` : ''}`;
-      if (c.stage === 'answering') { const b = side(c.buzzed); status = `<span class="who" style="--c:${b.color}">${esc(c.who)}</span>${c.who !== b.name ? `buzzed in for ${esc(b.name)}` : 'buzzed in'}`; }
-      if (c.stage === 'target') status = `<span class="who" style="--c:${w.color}">${esc(w.name)}</span>${c.sup === 'steal' ? `picks a rival to take ${fmt(c.value)} from` : 'may swap scores with a rival'}`;
-      if (c.stage === 'revealed') status = w ? `<span class="who" style="--c:${w.color}">${esc(w.name)}</span>+${fmt(c.pts)}${c.result ? `<span class="dim">${esc(c.result)}</span>` : ''}` : '<span class="dim">Nobody got this one</span>';
+      if (c.stage === 'toss') { status = `${chip(t)} picked a hot potato`; label = 'Keep the question, or toss it to…'; }
+      if (c.stage === 'read') status = turnStart(c) ? `${chip(t)} is up` : `${missed}<span class="dim">Buzzers are closed.</span>`;
+      if (c.stage === 'open') { status = `<i class="live"></i>Buzzers are open ${missed}`; label = 'Who buzzed?'; }
+      if (c.stage === 'answering') { const b = side(c.buzzed);
+        status = `${chip({ color: b.color, name: c.who })}${c.forced === b.id ? 'caught the hot potato' : c.who !== b.name ? `buzzed in for ${esc(b.name)}` : c.free ? 'buzzed in' : 'is up'}
+          ${c.deadline || c.timeUp ? `<span class="clock${c.timeUp ? ' up' : ''}" id="clock">${c.timeUp ? 'Time’s up' : secsLeft(c)}</span>` : ''}`; }
+      if (c.stage === 'target') { status = `${chip(w)} takes ${fmt(c.value)} more from a rival`; label = 'Who do they take it from?'; }
+      if (c.stage === 'revealed') status = w ? `${chip(w)}+${fmt(c.pts)}${c.result ? `<span class="dim">${esc(c.result)}</span>` : ''}` : `<span class="dim">Nobody got this one.</span> ${missed}`;
     }
+    const hasM = c.stage !== 'surprise' && (cl.qm || (c.stage === 'revealed' && cl.am));
     return `<div class="clue p${c.c}">${fresh ? '<i class="wrapL"></i><i class="wrapR"></i>' : ''}
-      <div class="card"><div class="cardtop"><span>${esc(cfg.cats[c.c].name)}</span><span class="tag">${fmt(c.value)}</span></div>
-      <div class="cardmid">${mid}</div><div class="status">${status}</div></div></div>`;
+      <div class="card"><div class="cardtop"><span>${esc(cfg.cats[c.c].name)}</span><span class="tag">${fmt(c.value * c.mult)}</span></div>
+      <div class="cardmid${hasM ? ' hasmedia' : ''}">${mid}</div>
+      <div class="cardbot"><div class="status">${status}</div>${acts(label)}</div></div></div>`;
   }
 
   function viewFinal() {
     const f = g.final, cfg = g.cfg; let mid;
-    const phoneOn = id => g.players.some(p => p.side === id);
+    const phoneOn = id => g.players.some(p => p.side === id), two = g.sides.length > 12 ? ' three' : g.sides.length > 6 ? ' two' : '';
     if (f.stage === 'wager') mid = `<p class="supnote">Place your wager. You can bet up to your score, or up to ${fmt(cfg.base * cfg.rows)} if you have less.</p>
-      <div class="frows">${g.sides.map(s => { const w = f.wagers[s.id]; return `<div class="frow" style="--c:${s.color}"><span>${esc(s.name)}</span>
+      <div class="frows${two}">${g.sides.map(s => { const w = f.wagers[s.id]; return `<div class="frow" style="--c:${s.color}"><span>${esc(s.name)}</span>
         <span class="ans">${w ? 'Wager locked in' : phoneOn(s.id) ? 'Deciding…' : 'No phone: host types it in'}</span>
         <input type="password" inputmode="numeric" id="w-${s.id}" data-wager="${s.id}" placeholder="wager" aria-label="Wager for ${esc(s.name)}" value="${w && w.by === 'the host' ? w.amt : ''}"></div>`; }).join('')}</div>`;
     else if (f.stage === 'question') mid = `<p class="q${cfg.final.q.length > 110 ? ' long' : ''}">${esc(cfg.final.q)}</p>
       <div class="timer">${f.closed ? 'Time’s up' : `<span id="tleft">${f.left}</span>`}</div>
       <div class="status">${g.sides.map(s => `<span class="who" style="--c:${s.color};opacity:${f.answers[s.id] ? 1 : .35}">${esc(s.name)}${f.answers[s.id] ? ' ✓' : ''}</span>`).join('')}</div>`;
     else mid = `<p class="q long">${esc(cfg.final.q)}</p>${f.showA ? `<p class="a"><small>Answer</small>${esc(cfg.final.a)}</p>` : ''}
-      <div class="frows">${f.order.map((id, i) => { const s = side(id); if (!s) return ''; const shown = i <= f.idx, done = i < f.idx, w = wagerOf(id), a = f.answers[id];
+      <div class="frows${two}">${f.order.map((id, i) => { const s = side(id); if (!s) return ''; const shown = i <= f.idx, done = i < f.idx, w = wagerOf(id), a = f.answers[id];
         return `<div class="frow${i === f.idx ? ' cur' : ''}" style="--c:${s.color}"><span>${esc(s.name)}</span>
           <span class="ans">${shown ? (a ? '“' + esc(a.text) + '”' : 'answers out loud') : ''}</span>
           <span class="res ${done ? (f.judged[id] ? 'up' : 'down') : ''}">${done ? (f.judged[id] ? '+' : '−') + fmt(w) : shown ? 'bet ' + fmt(w) : ''}</span></div>`; }).join('')}</div>`;
     return `<div class="clue"><div class="card"><div class="cardtop"><span>Final question: ${esc(cfg.final.cat)}</span><span class="tag">${TH().icon}</span></div>
-      <div class="cardmid">${mid}</div></div></div>`;
+      <div class="cardmid">${mid}</div><div class="cardbot">${acts()}</div></div></div>`;
   }
 
   function viewDone() {
     const rank = g.sides.slice().sort((a, b) => b.score - a.score), top = rank.length ? rank[0].score : 0, win = rank.filter(s => s.score === top);
     const flakes = Array.from({ length: 26 }, (_, i) => `<i class="flake" style="--x:${(i * 37) % 100}%;--s:${4 + (i * 7) % 9}px;--d:${7 + (i * 5) % 8}s;--w:${-(i * 3) % 11}s;--dx:${((i * 13) % 9) - 4}vw"></i>`).join('');
-    return `<div class="done">${flakes}
+    const two = rank.length > 8;
+    return `<div class="done onpine"><div class="flakes">${flakes}</div>
       <h2>${win.length ? `${esc(list(win.map(s => s.name)))} ${win.length > 1 ? 'share the win' : 'wins'}!` : 'Game over'}</h2>
-      <ol>${rank.map(s => `<li style="--c:${s.color}"><span>${esc(s.name)}</span><b>${fmt(s.score)}</b></li>`).join('')}</ol></div>`;
+      <ol class="${two ? 'two' : ''}" style="--n:${two ? Math.ceil(rank.length / 2) : Math.max(rank.length, 4)}">${rank.map(s => `<li style="--c:${s.color}"><span>${esc(s.name)}</span><b>${fmt(s.score)}</b></li>`).join('')}</ol>
+      ${acts()}</div>`;
   }
 
-  if (g) connect();
+  if (g) { connect(); mediaRefs(g.cfg).forEach(m => mediaUrl(m.id)); }
   render();
   window.__host = { get g() { return g; }, get config() { return config; } };
 }
@@ -1166,20 +1427,30 @@ function startHost() {
    PLAYER (phone)
    ===================================================================== */
 function startPlayer(room) {
-  const P = { pid: store.get('ssq.pid') || uid(), name: store.get('ssq.name') || '', st: null, conn: 'connecting', lock: 0, sent: -1, stale: false, editing: false, deadline: 0, fkey: '', need: false };
+  const P = { pid: store.get('ssq.pid') || uid(), name: store.get('ssq.name') || '', st: null, conn: 'connecting', lock: 0, sent: -1, stale: false, editing: false, deadline: 0, fkey: '', need: '', adead: 0, akey: '', ended: false, lastAns: null };
   store.set('ssq.pid', P.pid);
   const bus = makeBus('ssq-' + room, m => {
-    if (!m || m.t !== 'state') return;
-    const prev = P.st; P.st = m.s; P.stale = false; applyTheme(m.s.theme);
-    const f = m.s.final;
-    if (f && f.stage === 'question' && !f.closed) { const d = Date.now() + f.left * 1000; if (P.fkey !== 'q' || Math.abs(d - P.deadline) > 2500) P.deadline = d; P.fkey = 'q'; } else P.fkey = '';
-    const mine = me(); if (mine && m.s.clue && m.s.clue.stage === 'answering' && m.s.clue.buzzed === mine.side && !(prev && prev.clue && prev.clue.stage === 'answering') && navigator.vibrate) navigator.vibrate(120);
+    if (!m) return;
+    if (m.t === 'bye') { P.ended = true; return draw(); }
+    if (m.t !== 'state') return;
+    const prev = P.st; P.st = m.s; P.stale = false; P.ended = false; applyTheme(m.s.theme);
+    const f = m.s.final, c = m.s.clue;
+    if (f && f.stage === 'question' && !f.closed) { const d = Date.now() + f.left * 1000; if (P.fkey !== 'q' || Math.abs(d - P.deadline) > 2500) P.deadline = d; P.fkey = 'q'; }
+    else { if (P.fkey === 'q') sendDraft(); P.fkey = ''; }
+    if (c && c.stage === 'answering' && c.left != null && !c.timeUp) { const d = Date.now() + c.left * 1000, k = c.seq + ':' + c.buzzed; if (P.akey !== k || Math.abs(d - P.adead) > 1800) P.adead = d; P.akey = k; } else P.akey = '';
+    const mine = me(); if (mine && c && c.stage === 'answering' && c.buzzed === mine.side && !(prev && prev.clue && prev.clue.stage === 'answering') && navigator.vibrate) navigator.vibrate(120);
     draw();
   }, s => { P.conn = s; if (s === 'on') bus.send({ t: 'hi', pid: P.pid }); draw(); });
   const me = () => P.st && P.st.players.find(p => p.pid === P.pid);
   const send = m => bus.send({ ...m, pid: P.pid });
+  const secs = d => Math.max(0, Math.ceil((d - Date.now()) / 1000));
+  function sendDraft() { const el = $('#pa'), v = el ? el.value.trim() : ''; if (v && v !== P.lastAns) { P.lastAns = v; send({ t: 'answer', text: v }); } }
   setTimeout(() => { if (!P.st) { P.stale = true; draw(); } }, 4500);
-  setInterval(() => { if (!P.st) send({ t: 'hi' }); const t = $('#tleft'); if (t) t.textContent = Math.max(0, Math.ceil((P.deadline - Date.now()) / 1000)); }, 500);
+  setInterval(() => {
+    if (!P.st) send({ t: 'hi' });
+    const t = $('#tleft'); if (t) { t.textContent = secs(P.deadline); if (P.fkey === 'q' && Date.now() >= P.deadline - 300) sendDraft(); }   // an answer still in the box when time runs out is sent for you
+    const a = $('#aleft'); if (a) a.textContent = P.akey ? secs(P.adead) : '';
+  }, 250);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { send({ t: 'hi' }); wake(); } });
   let lockObj = null;
   function wake() { try { if (navigator.wakeLock && !lockObj) navigator.wakeLock.request('screen').then(l => { lockObj = l; l.addEventListener('release', () => { lockObj = null; }); }).catch(() => {}); } catch {} }
@@ -1187,79 +1458,91 @@ function startPlayer(room) {
   Object.assign(ACT, {
     pjoin(d) {
       const n = ($('#pname').value || '').trim().slice(0, 18);
-      if (!n) { P.need = true; return draw(); }
-      P.name = n; P.need = false; P.editing = false; store.set('ssq.name', n); wake();
+      if (!n) { P.need = 'Type your name first.'; return draw(); }
+      if (P.st.mode === 'teams' && !d.side) { P.need = 'Now tap your team.'; P.name = n; return draw(); }
+      P.name = n; P.need = ''; P.editing = false; store.set('ssq.name', n); wake();
       send({ t: 'join', name: n, side: d.side || '' }); draw();
     },
     pedit() { P.editing = true; draw(); },
+    pcancel() { P.editing = false; P.need = ''; draw(); },
     pbuzz() {
       const s = P.st, c = s && s.clue, m = me(); if (!c || !m) return;
-      if (c.locked.includes(m.side) || c.frozen.includes(m.side)) return;
-      if (c.stage === 'read') { P.lock = Date.now() + 1000; setTimeout(draw, 1020); return draw(); }
+      if (c.locked.includes(m.side)) return;
+      if (c.stage === 'read' && !(s.order === 'turns' && !c.steal)) { P.lock = Date.now() + 1000; setTimeout(draw, 1020); return draw(); }
       if (c.stage === 'open' && Date.now() > P.lock && P.sent !== c.seq) { send({ t: 'buzz', seq: c.seq }); P.sent = c.seq; draw(); }
     },
-    pwager() { const m = me(), max = P.st.final.max[m.side]; send({ t: 'wager', amt: clamp(Math.floor(+$('#pw').value) || 0, 0, max) }); $('#pw').blur(); },
-    panswer() { const v = ($('#pa').value || '').trim(); if (v) { send({ t: 'answer', text: v }); $('#pa').blur(); } }
+    pwager() {
+      const m = me(), el = $('#pw'), max = P.st.final.max[m.side];
+      if (!el.value.trim() || isNaN(+el.value)) { P.need = 'Type a number first.'; return draw(); }
+      P.need = ''; send({ t: 'wager', amt: clamp(Math.floor(+el.value), 0, max) }); el.value = ''; el.blur(); draw();
+    },
+    panswer() { const el = $('#pa'), v = (el.value || '').trim(); if (v) { P.lastAns = v; send({ t: 'answer', text: v }); el.blur(); } }
   });
 
   function draw() {
     const s = P.st; let h;
-    if (!s) h = `<div class="pmain"><h1>Room ${esc(room)}</h1><p>${P.conn === 'off' ? 'Can’t reach the buzzer service. Check your connection and reload.' : P.stale ? 'No game found in this room yet. Check the code on the big screen.' : 'Connecting…'}</p>
+    if (P.ended) h = `<div class="pmain"><h1>That’s a wrap</h1><p>The host closed this game.</p><a class="btn" href="${esc(BASE)}">Enter a different code</a></div>`;
+    else if (!s) h = `<div class="pmain"><h1>Room ${esc(room)}</h1><p>${P.conn === 'off' ? 'Can’t reach the buzzer service. Check your connection and reload.' : P.stale ? 'No game found in this room yet. Check the code on the big screen.' : 'Connecting…'}</p>
       ${P.stale ? `<a class="btn" href="${esc(BASE)}">Enter a different code</a>` : ''}</div>`;
     else {
       const m = me(), sd = m && s.sides.find(x => x.id === m.side);
-      if (!m || !sd || P.editing) h = joinForm(s);
+      if (!m || !sd || P.editing) h = joinForm(s, m && sd);
       else h = head(s, m, sd) + `<div class="pmain">${main(s, m, sd)}</div>` + standings(s, sd);
     }
     paint(app, `<div class="phone">${h}</div>`);
   }
-  function joinForm(s) {
+  function joinForm(s, joined) {
     if (s.phase === 'final' || s.phase === 'done') return `<div class="pmain"><h1>${esc(s.title)}</h1><p>This game is wrapping up. Catch the next one.</p></div>`;
     return `<div class="pmain"><h1>${esc(s.title)}</h1>
-      <div class="pform"><input id="pname" maxlength="18" placeholder="Your name" value="${esc(P.name)}" autocomplete="off" aria-label="Your name">
-      ${P.need ? '<p style="color:var(--gold);max-width:none">Type your name first.</p>' : ''}
+      <div class="pform"><input id="pname" maxlength="18" placeholder="Your name" value="${esc(P.name)}" autocomplete="off" aria-label="Your name" data-enter="pjoin">
+      ${P.need ? `<p style="color:var(--gold);max-width:none">${P.need}</p>` : ''}
       ${s.mode === 'teams' ? `<p style="max-width:none">Pick your team</p><div class="teams">${s.sides.map(x => `<button class="btn" style="--c:${x.color}" data-act="pjoin" data-side="${x.id}">${esc(x.name)}</button>`).join('')}</div>`
-        : '<button class="btn primary" data-act="pjoin">Join the game</button>'}</div></div>`;
+        : `<button class="btn primary" data-act="pjoin">${joined ? 'Save my name' : 'Join the game'}</button>`}
+      ${joined ? '<button class="btn ghost" data-act="pcancel">Cancel</button>' : ''}</div></div>`;
   }
   function head(s, m, sd) {
     return `<div class="phead" style="--c:${sd.color}"><div><strong>${esc(m.name)}</strong><small>${s.mode === 'teams' ? esc(sd.name) + ' ' : ''}<button class="link" data-act="pedit">${s.mode === 'teams' ? 'switch team' : 'rename'}</button></small></div><b>${fmt(sd.score)}</b></div>`;
   }
   function standings(s, sd) {
-    return `<div class="standings">${s.sides.slice().sort((a, b) => b.score - a.score).map(x => `<div class="${x.id === sd.id ? 'me' : ''}"><span>${esc(x.name)}</span><span>${fmt(x.score)}</span></div>`).join('')}</div>`;
+    const r = s.sides.slice().sort((a, b) => b.score - a.score), show = r.length > 7 ? r.filter((x, i) => i < 5 || x.id === sd.id) : r;
+    return `<div class="standings">${show.map(x => `<div class="${x.id === sd.id ? 'me' : ''}"><span>${r.indexOf(x) + 1}. ${esc(x.name)}</span><span>${fmt(x.score)}</span></div>`).join('')}</div>`;
   }
   function main(s, m, sd) {
     const c = s.clue, f = s.final, early = Date.now() < P.lock, nameOf = id => (s.sides.find(x => x.id === id) || {}).name || '';
     const buzz = (cls, label) => `<button class="buzz ${cls}" data-down="pbuzz">${label}</button>`;
     if (s.phase === 'lobby') return `<h1>You’re in</h1><p>Watch the big screen. The game starts soon.</p>`;
+    if (s.phase === 'first') return `<h1>Almost there</h1><p>The host is choosing who goes first.</p>`;
     if (s.phase === 'done') { const r = s.sides.slice().sort((a, b) => b.score - a.score), place = r.findIndex(x => x.score === sd.score) + 1;
       return `<h1>${place === 1 ? 'You won!' : 'Game over'}</h1><p>${place === 1 ? TH().champ : 'You finished in place ' + place} with ${fmt(sd.score)} points.</p>`; }
     if (s.phase === 'final') {
       if (f.stage === 'wager') { const by = f.wagerBy[sd.id];
         return `<div class="pq"><small>Final question</small>${esc(f.cat)}</div>
-        <div class="pform"><input id="pw" type="number" inputmode="numeric" min="0" max="${f.max[sd.id]}" placeholder="Wager, up to ${fmt(f.max[sd.id])}" aria-label="Your wager">
-        <button class="btn primary" data-act="pwager">Lock in the wager</button></div>
-        <p>${by ? `Wager locked in by ${esc(by)}. You can change it until the question appears.` : 'Bet on how sure you are. Nobody else sees it.'}</p>`; }
+        <div class="pform"><input id="pw" type="number" inputmode="numeric" min="0" max="${f.max[sd.id]}" placeholder="Wager, up to ${fmt(f.max[sd.id])}" aria-label="Your wager" data-enter="pwager">
+        <button class="btn primary" data-act="pwager">${by ? 'Change the wager' : 'Lock in the wager'}</button></div>
+        <p>${P.need ? P.need : by ? `Wager locked in: ${fmt(f.wager[sd.id])}, set by ${esc(by)}. You can change it until the question appears.` : 'Bet on how sure you are. Other players can’t see it.'}</p>`; }
       if (f.stage === 'question') { const by = f.answerBy[sd.id];
         return `<div class="pq"><small>${esc(f.cat)}</small>${esc(f.q)}</div>
-        ${f.closed ? '<h1>Time’s up</h1>' : `<h1 id="tleft">${Math.max(0, Math.ceil((P.deadline - Date.now()) / 1000))}</h1>
-        <div class="pform"><input id="pa" maxlength="90" placeholder="Your answer" autocomplete="off" aria-label="Your answer"><button class="btn primary" data-act="panswer">Send the answer</button></div>`}
-        <p>${by ? `Answer sent by ${esc(by)}.${f.closed ? '' : ' You can change it until time runs out.'}` : f.closed ? 'No answer was sent.' : ''}</p>`; }
+        ${f.closed ? '<h1>Time’s up</h1>' : `<h1 id="tleft">${secs(P.deadline)}</h1>
+        <div class="pform"><input id="pa" maxlength="90" placeholder="Your answer" autocomplete="off" aria-label="Your answer" data-enter="panswer"><button class="btn primary" data-act="panswer">Send the answer</button></div>`}
+        <p>${by ? `Answer sent by ${esc(by)}.${f.closed ? '' : ' You can change it until time runs out.'}` : f.closed ? 'No answer was sent.' : 'Whatever is in the box when time runs out gets sent.'}</p>`; }
       const j = f.judged[sd.id];
       return `<h1>${j === true ? 'Correct!' : j === false ? 'Not this time' : 'Answers are in'}</h1><p>${j === undefined ? 'Watch the big screen for the reveal.' : ''}</p>`;
     }
     if (!c) return buzz('', 'Wait') + `<p>${nameOf(s.picker) ? esc(nameOf(s.picker)) + ' is picking a ' + TH().tile + '.' : 'Watch the big screen.'}</p>`;
-    const q = c.q ? `<div class="pq"><small>${esc(c.cat)} for ${fmt(c.value)}</small>${esc(c.q)}</div>` : '';
+    const q = c.q || c.media ? `<div class="pq"><small>${esc(c.cat)} for ${fmt(c.value)}</small>${esc(c.q)}${c.media ? '<i>📺 Look at the big screen.</i>' : ''}${c.hint ? `<i>Hint: ${esc(c.hint)}</i>` : ''}</div>` : '';
+    const clock = '<div class="pclock" id="aleft"></div>';
     if (c.stage === 'surprise') return buzz('', 'Surprise') + `<p>${esc(c.note)}</p>`;
     if (c.stage === 'revealed') return q + `<div class="ansbox"><small>Answer</small>${esc(c.a)}</div><p>${c.won ? esc(nameOf(c.won)) + ' got it.' : 'Nobody got this one.'}</p>`;
     if (c.stage === 'target') return q + buzz('', 'Wait') + `<p>${esc(nameOf(c.won))} is choosing a rival.</p>`;
-    if (c.locked.includes(sd.id)) return q + buzz('out', 'Out') + '<p>That answer was wrong. Sit tight for this one.</p>';
-    if (c.frozen.includes(sd.id)) return q + buzz('out', esc(sur('snowed').name)) + '<p>You sit this one out.</p>';
+    if (c.stage === 'toss') return q + buzz('', 'Wait') + `<p>${c.turn === sd.id ? 'Hot potato! Tell the host: keep it, or toss it to a rival.' : esc(nameOf(c.turn)) + ' is deciding whether to toss this one.'}</p>`;
     if (c.stage === 'answering') return c.buzzed === sd.id
-      ? q + buzz('won', 'You’re up') + `<p>${c.who === m.name ? 'Say your answer out loud.' : esc(c.who) + ' buzzed in for your team.'}</p>`
-      : q + buzz('', 'Locked') + `<p>${esc(c.who)} buzzed first.</p>`;
+      ? q + buzz('won', 'You’re up') + `<p>${c.forced === sd.id ? 'You caught the hot potato. ' : ''}${c.timeUp ? 'Time’s up.' : (c.who === m.name || c.who === sd.name ? 'Say your answer out loud.' : esc(c.who) + ' buzzed in for your team.')}</p>${clock}`
+      : q + buzz('', 'Locked') + `<p>${esc(c.who)} is answering.</p>${clock}`;
+    if (c.locked.includes(sd.id)) return q + buzz('out', 'Out') + '<p>You missed this one. Sit tight until the next question.</p>';
+    if (c.stage === 'read' && s.order === 'turns' && !c.steal) return q + buzz('', 'Wait') + `<p>${c.turn === sd.id ? 'Your turn is about to start.' : 'It’s ' + esc(nameOf(c.turn)) + '’s turn.'}</p>`;
     if (early) return q + buzz('early', 'Too early') + '<p>Wait a second, then try again.</p>';
-    if (c.stage === 'read') return q + buzz('ready', 'Get ready') + '<p>Buzz as soon as the host opens the buzzers.</p>';
-    return q + (P.sent === c.seq ? buzz('ready', 'Sent') : buzz('live', 'Buzz')) + '<p>Tap to buzz in.</p>';
+    if (c.stage === 'read') return q + buzz('ready', 'Get ready') + `<p>${c.steal ? 'The host may open the buzzers for a steal.' : 'Buzz as soon as the host opens the buzzers.'}</p>`;
+    return q + (P.sent === c.seq ? buzz('ready', 'Sent') : buzz('live', 'Buzz')) + `<p>${c.steal ? 'Buzz in to steal it.' : 'Tap to buzz in.'}</p>`;
   }
   draw();
 }
@@ -1271,6 +1554,7 @@ function startRemote(code) {
   const [room, hkey] = code.split('-'); const R = { st: null, conn: 'connecting' };
   const bus = makeBus('ssq-' + room + '-h-' + hkey, m => { if (m && m.t === 'hstate') { R.st = m.s; applyTheme(m.s.theme); draw(); } }, s => { R.conn = s; if (s === 'on') bus.send({ t: 'hi' }); draw(); });
   setInterval(() => { if (!R.st) bus.send({ t: 'hi' }); }, 3000);
+  ACT.ract = d => { const { act, do: a, ...rest } = d; bus.send({ t: 'act', a, d: rest }); };
   const attrs = d => Object.entries(d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
   function draw() {
     const s = R.st; let h;
@@ -1279,18 +1563,19 @@ function startRemote(code) {
       const c = s.clue, f = s.final, b = s.board; let mid = '';
       if (b) mid = `<div class="rgrid" style="--cols:${b.cols}">${b.cats.map(n => `<span>${esc(n)}</span>`).join('')}
         ${Array.from({ length: b.rows }, (_, r) => b.cats.map((_, i) => `<button class="btn small" data-act="ract" data-do="pick" data-c="${i}" data-r="${r}"${b.open.includes(i + '-' + r) ? '' : ' disabled'}>${b.base * (r + 1)}</button>`).join('')).join('')}</div>`;
-      if (c) mid = `<div class="pq"><small>${esc(c.cat)} for ${fmt(c.value)}</small>${esc(c.q)}</div>${c.note ? `<p>${esc(c.note)}</p>` : ''}<div class="ansbox"><small>Answer</small>${esc(c.a)}</div>${c.who ? `<p>${esc(c.who)} buzzed in.</p>` : ''}`;
+      if (c) mid = `<div class="pq"><small>${esc(c.cat)} for ${fmt(c.value)}</small>${esc(c.q)}${c.media ? '<i>📺 This one has a file on the big screen.</i>' : ''}${c.hint ? `<i>Hint: ${esc(c.hint)}</i>` : ''}</div>
+        <div class="ansbox"><small>Answer</small>${esc(c.a)}</div>${c.note ? `<p>${esc(c.note)}</p>` : ''}${c.who ? `<p>${esc(c.who)} is answering.${c.left != null ? ` About ${c.left} seconds left.` : ''}</p>` : ''}`;
       if (f) mid = `<div class="pq"><small>Final: ${esc(f.cat)}</small>${esc(f.q)}</div><div class="ansbox"><small>Answer</small>${esc(f.a)}</div>
         ${f.cur ? `<p>${esc(f.cur.name)} bet ${fmt(f.cur.wager)} and answered: ${f.cur.answer ? '“' + esc(f.cur.answer) + '”' : 'out loud'}</p>` : ''}`;
+      if (s.phase === 'first') mid = '<h1>Who goes first?</h1>';
       h = `<div class="phead" style="--c:var(--gold)"><div><strong>Host remote</strong><small>Room ${esc(s.room)}</small></div>
           <button class="btn small ghost" data-act="ract" data-do="undo">Undo</button></div>
         <div class="pmain" style="justify-content:flex-start">${mid}
-        <div class="rctl">${s.ctrls.map(x => `<button class="btn ${x.k === 'side' ? '' : x.k}" data-act="ract" data-do="${x.a}"${attrs(x.d)}>${esc(x.l)}</button>`).join('')}</div></div>
+        <div class="rctl">${s.ctrls.map(x => `<button class="btn ${x.k}"${x.c ? ` style="--c:${x.c}"` : ''} data-act="ract" data-do="${x.a}"${attrs(x.d)}>${esc(x.l)}</button>`).join('')}</div></div>
         <div class="standings">${s.sides.map(x => `<div><span>${esc(x.name)}${s.picker === x.id && s.phase === 'board' ? ' (picks next)' : ''}</span><span>${fmt(x.score)}</span></div>`).join('')}</div>`;
     }
     paint(app, `<div class="phone">${h}</div>`);
   }
-  ACT.ract = d => { const { act, do: a, ...rest } = d; bus.send({ t: 'act', a, d: rest }); };
   draw();
 }
 

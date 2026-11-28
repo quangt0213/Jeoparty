@@ -1,1 +1,1 @@
-##Jeopardy for Friends, Family, and Gatherings**
+**Jeopardy for Friends, Family, and Gatherings**

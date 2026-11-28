@@ -460,7 +460,7 @@ async function mediaUrl(id) {
   const u = URL.createObjectURL(b); MURL.set(id, u); return u;
 }
 const mediaKind = type => type.startsWith('image/') ? 'image' : type.startsWith('video/') ? 'video' : type.startsWith('audio/') ? 'audio' : '';
-const mediaRefs = cfg => cfg.cats.flatMap(c => c.clues.flatMap(cl => [cl.qm, cl.am])).filter(Boolean);
+const mediaRefs = cfg => [...cfg.cats.flatMap(c => c.clues.flatMap(cl => [cl.qm, cl.am])), cfg.final.qm, cfg.final.am].filter(Boolean);
 const MEDIA_ICON = { image: '🖼️', video: '🎬', audio: '🔊' };
 /* Put the real <img>/<video>/<audio> elements into their slots after each render, without restarting playback. */
 function mountMedia(wasPlaying) {
@@ -492,8 +492,8 @@ window.addEventListener('resize', fitText);
 
 /* ---------- surprises: what they do (names and icons come from the theme) ---------- */
 const SUR = {
-  double: { mult: 2, what: t => `The ${t} is worth double.` },
-  triple: { mult: 3, what: t => `The ${t} is worth triple.` },
+  double: { mult: 2, what: t => `The ${t} is worth double. A miss still only costs the normal amount.` },
+  triple: { mult: 3, what: t => `The ${t} is worth triple. A miss still only costs the normal amount.` },
   steal:  { mult: 1, what: () => 'Answer right to win the points and also take the same amount from any rival.' },
   potato: { mult: 1, what: t => `Whoever picked the ${t} may keep the question or toss it to a rival, who has to answer. A miss costs that rival the points, then everyone else can steal.` }
 };
@@ -631,7 +631,7 @@ const DEFAULT = (theme = 'christmas') => {
     cats: Array.from({ length: MAXC }, (_, i) => ({ name: t.sample[i] ? t.sample[i][0] : '', clues: Array.from({ length: MAXR }, (_, j) => {
       const s = t.sample[i] && t.sample[i][1][j]; return { ...blankClue(), q: s ? s[0] : '', a: s ? s[1] : '' }; }) })),
     sur: { mode: 'random', count: 5, types: { double: true, triple: true, steal: true, potato: true } },
-    final: { on: true, ...t.final, seconds: 30 }
+    final: { on: true, ...t.final, seconds: 30, qm: null, am: null }
   };
 };
 function normalize(s) {
@@ -644,7 +644,7 @@ function normalize(s) {
   c.sur = { ...d.sur, ...(s.sur || {}) }; c.sur.types = Object.fromEntries(SUR_KEYS.map(k => [k, ((s.sur || {}).types || {})[k] !== false]));
   if (!['random', 'manual', 'off'].includes(c.sur.mode)) c.sur.mode = 'random';
   c.sur.count = clamp(+c.sur.count || 0, 1, 16);
-  c.final = { ...d.final, ...(s.final || {}) }; c.final.seconds = clamp(+c.final.seconds || 30, 10, 120);
+  c.final = { ...d.final, ...(s.final || {}) }; c.final.seconds = clamp(+c.final.seconds || 30, 10, 120); c.final.qm = ref(c.final.qm); c.final.am = ref(c.final.am);
   c.teams = Array.isArray(s.teams) && s.teams.length >= 2 ? s.teams.slice(0, 8).map(t => ({ name: String(t.name || '') })) : d.teams;
   c.solo = Array.isArray(s.solo) ? s.solo.slice(0, 16).map(String) : [];
   c.cats = Array.from({ length: MAXC }, (_, i) => {
@@ -659,7 +659,7 @@ function normalize(s) {
   return c;
 }
 function setPath(o, path, v) { const ks = path.split('.'); const last = ks.pop(); for (const k of ks) o = o[k]; o[last] = v; }
-const finalOn = cfg => !!(cfg.final.on && cfg.final.q.trim());
+const finalOn = cfg => !!(cfg.final.on && (cfg.final.q.trim() || cfg.final.qm));
 /* The house rules in plain sentences, for the setup summary and the lobby. */
 function rulesText(cfg) {
   const R = cfg.rules, t = THEMES[cfg.theme] || THEMES.christmas, who = cfg.mode === 'teams' ? 'team' : 'player', out = [];
@@ -783,7 +783,7 @@ function startHost() {
         a: c.stage === 'revealed' ? cl.a : '', buzzed: c.buzzed, who: c.who, locked: c.locked, won: c.won || null, left: secsLeft(c), timeUp: !!c.timeUp
       },
       final: f && {
-        stage: f.stage, cat: cfg.final.cat, q: f.stage === 'wager' ? '' : cfg.final.q, left: f.left, closed: !!f.closed,
+        stage: f.stage, cat: cfg.final.cat, q: f.stage === 'wager' ? '' : cfg.final.q, media: !!cfg.final.qm, left: f.left, closed: !!f.closed,
         max: Object.fromEntries(g.sides.map(s => [s.id, finalMax(s)])), wagerBy: names(f.wagers), wager: Object.fromEntries(Object.entries(f.wagers).map(([k, v]) => [k, v.amt])),
         answerBy: names(f.answers), judged: f.judged
       }
@@ -797,7 +797,7 @@ function startHost() {
       sides: g.sides.map(({ id, name, color, score }) => ({ id, name, color, score })),
       board: g.phase === 'board' ? { cols: cfg.cols, rows: cfg.rows, base: cfg.base, cats: cfg.cats.slice(0, cfg.cols).map(x => x.name), open: playable(cfg).filter(k => !g.used[k]) } : null,
       clue: c && { cat: cfg.cats[c.c].name, value: c.value * c.mult, stage: c.stage, q: cl.q, a: cl.a, hint: cl.hint, media: !!(cl.qm || cl.am), who: c.who, note: c.note, sup: c.sup, left: secsLeft(c) },
-      final: f && { stage: f.stage, cat: cfg.final.cat, q: cfg.final.q, a: cfg.final.a,
+      final: f && { stage: f.stage, cat: cfg.final.cat, q: cfg.final.q, a: cfg.final.a, media: !!(cfg.final.qm || cfg.final.am),
         cur: cur && side(cur) ? { name: side(cur).name, answer: (f.answers[cur] || {}).text || '', wager: wagerOf(cur) } : null },
       ctrls: controls().filter(b => b.a !== 'quit').map(b => ({ l: b.rl || b.l, a: b.a, k: b.k, d: b.d, c: b.d.id && side(b.d.id) ? side(b.d.id).color : '' }))
     };
@@ -854,7 +854,7 @@ function startHost() {
   function showQuestion(c) { if (c.sup === 'potato' && side(c.turn) && g.sides.length > 1) c.stage = 'toss'; else begin(c); }
   function miss(kind) {
     const c = g.clue, R = g.cfg.rules, s = side(c.buzzed), forced = c.forced === s.id;
-    const cost = forced || (kind === 'wrong' ? R.wrongCost : R.timeoutCost) ? c.value * c.mult : 0;
+    const cost = forced || (kind === 'wrong' ? R.wrongCost : R.timeoutCost) ? c.value : 0;   // penalties never get doubled or tripled
     s.score -= cost; c.miss = { name: s.name, kind, cost };
     if (!R.retry) c.locked.push(s.id);
     Object.assign(c, { forced: null, buzzed: null, who: '', deadline: 0, timeUp: false, steal: true, free: false });
@@ -987,11 +987,11 @@ function startHost() {
       n = (n + total) % total; openTile(Math.floor(n / config.rows), n % config.rows);
     },
     closeDlg() { closeDlg(); },
-    mediaAdd(d) { ui.mtarget = d.f; $('#mfile').click(); },
-    mediaDel(d) { const { c, r } = ui.tile, cl = config.cats[c].clues[r]; if (cl[d.f]) MDB.del(cl[d.f].id); cl[d.f] = null; saveCfg(); openTile(c, r); },
+    mediaAdd(d) { ui.mtarget = d.f; ui.mfinal = d.fin === '1'; $('#mfile').click(); },
+    mediaDel(d) { const fin = d.fin === '1', cl = fin ? config.final : config.cats[ui.tile.c].clues[ui.tile.r]; if (cl[d.f]) MDB.del(cl[d.f].id); cl[d.f] = null; saveCfg(); fin ? render() : openTile(ui.tile.c, ui.tile.r); },
     yes() { const f = ui.pending; ui.pending = null; closeDlg(); if (f) f(); },
     loadSample() { ask('Replace every question on the board with the sample questions?', 'Replace them', () => { const d = DEFAULT(config.theme); mediaRefs(config).forEach(m => MDB.del(m.id)); config.cats = d.cats; config.final = { ...d.final, on: config.final.on, seconds: config.final.seconds }; saveCfg(); render(); }); },
-    clearBoard() { ask('Clear every category, question and answer on the board?', 'Clear the board', () => { mediaRefs(config).forEach(m => MDB.del(m.id)); config.cats.forEach(c => { c.name = ''; c.clues = c.clues.map(blankClue); }); saveCfg(); render(); }); },
+    clearBoard() { ask('Clear every category, question and answer on the board?', 'Clear the board', () => { mediaRefs({ cats: config.cats, final: {} }).forEach(m => MDB.del(m.id)); config.cats.forEach(c => { c.name = ''; c.clues = c.clues.map(blankClue); }); saveCfg(); render(); }); },
     async exportQ() {
       const media = {};
       for (const m of mediaRefs(config)) { const b = await MDB.get(m.id); if (b) media[m.id] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); }); }
@@ -1006,7 +1006,7 @@ function startHost() {
       $('#printkey').innerHTML = `<h1>${esc(cfg.title)}: answer key</h1>` + cfg.cats.slice(0, cfg.cols).map(c =>
         `<h2>${esc(c.name || 'Untitled category')}</h2><table>${c.clues.slice(0, cfg.rows).map((cl, r) => cl.q.trim() || cl.qm
           ? `<tr><td>${cfg.base * (r + 1)}</td><td>${esc(cl.q)}${m(cl)}${cl.hint.trim() ? `<br><i>Hint: ${esc(cl.hint)}</i>` : ''}</td><td><b>${esc(cl.a)}</b></td></tr>` : '').join('')}</table>`).join('') +
-        (finalOn(cfg) ? `<h2>Final question: ${esc(cfg.final.cat)}</h2><table><tr><td></td><td>${esc(cfg.final.q)}</td><td><b>${esc(cfg.final.a)}</b></td></tr></table>` : '');
+        (finalOn(cfg) ? `<h2>Final question: ${esc(cfg.final.cat)}</h2><table><tr><td></td><td>${esc(cfg.final.q)}${m(cfg.final)}</td><td><b>${esc(cfg.final.a)}</b></td></tr></table>` : '');
       window.print();
     },
     joinRoom() { const v = ($('#joincode').value || '').toUpperCase().replace(/[^A-Z]/g, ''); if (v.length === 4) location.href = BASE + '?room=' + v; },
@@ -1108,15 +1108,15 @@ function startHost() {
     render();
   });
   $('#mfile').addEventListener('change', async e => {
-    const f = e.target.files[0]; e.target.value = ''; if (!f || !ui.tile) return;
-    const { c, r } = ui.tile, cl = config.cats[c].clues[r], kind = mediaKind(f.type || '');
+    const f = e.target.files[0]; e.target.value = ''; if (!f || (!ui.tile && !ui.mfinal)) return;
+    const fin = ui.mfinal, cl = fin ? config.final : config.cats[ui.tile.c].clues[ui.tile.r], kind = mediaKind(f.type || '');
     if (!kind) ui.msg = 'Choose a picture, a video or a sound file.';
     else if (f.size > 80 * 1024 * 1024) ui.msg = 'That file is over 80 MB. Trim it or pick a smaller one.';
     else try {
       const id = uid() + uid(); await MDB.put(id, f); if (cl[ui.mtarget]) MDB.del(cl[ui.mtarget].id);
-      cl[ui.mtarget] = { id, kind, name: f.name.slice(0, 80) }; ui.msg = ''; saveCfg();
+      cl[ui.mtarget] = { id, kind, name: f.name.slice(0, 80) }; ui.msg = ''; saveCfg(); await mediaUrl(id);
     } catch { ui.msg = 'This browser would not save the file. It may be out of storage space.'; }
-    openTile(c, r);
+    if (fin) render(); else if (ui.tile) openTile(ui.tile.c, ui.tile.r);
   });
   dlg.addEventListener('close', () => { ui.tile = null; ui.pending = null; render(); });
   function closeDlg() { if (dlg.open) dlg.close(); }
@@ -1138,12 +1138,15 @@ function startHost() {
   }, 200);
 
   /* --- dialogs --- */
+  function mediaRow(x, f, what, fin) {
+    const d = `data-f="${f}"${fin ? ' data-fin="1"' : ''}`;
+    return `<div class="mrow">${x ? `<span class="mchip">${x.kind === 'image' && MURL.get(x.id) ? `<img src="${MURL.get(x.id)}" alt="">` : MEDIA_ICON[x.kind]}<span>${esc(x.name)}</span><button class="x" data-act="mediaDel" ${d} aria-label="Remove file">×</button></span>` : ''}
+      <button class="btn small" data-act="mediaAdd" ${d}>${x ? `Replace the ${what}’s file` : `Add a picture, video or sound to the ${what}`}</button></div>`;
+  }
   function openTile(c, r) {
     ui.tile = { c, r }; const cl = config.cats[c].clues[r], m = config.sur.mode;
     const opt = (v, l) => `<option value="${v}"${cl.sup === v ? ' selected' : ''}>${l}</option>`;
-    const mrow = (f, what) => { const x = cl[f];
-      return `<div class="mrow">${x ? `<span class="mchip">${x.kind === 'image' && MURL.get(x.id) ? `<img src="${MURL.get(x.id)}" alt="">` : MEDIA_ICON[x.kind]}<span>${esc(x.name)}</span><button class="x" data-act="mediaDel" data-f="${f}" aria-label="Remove file">×</button></span>` : ''}
-        <button class="btn small" data-act="mediaAdd" data-f="${f}">${x ? 'Replace the file' : `Add a picture, video or sound to the ${what}`}</button></div>`; };
+    const mrow = (f, what) => mediaRow(cl[f], f, what);
     [cl.qm, cl.am].filter(x => x && !MURL.has(x.id)).forEach(x => mediaUrl(x.id).then(u => { if (u && ui.tile && ui.tile.c === c && ui.tile.r === r) openTile(c, r); }));
     showDlg(`<div class="dl">
       <h3><span class="tag" style="background:var(--pine-700);color:var(--snow)">${config.base * (r + 1)}</span>
@@ -1273,7 +1276,7 @@ function startHost() {
           <button class="btn small ghost" data-act="loadSample">Load the sample questions</button>
           <button class="btn small ghost" data-act="clearBoard">Clear the board</button>
         </div>
-        ${ui.msg && !dlg.open ? `<p class="warn">${esc(ui.msg)}</p>` : ''}
+        ${ui.msg && !ui.mfinal && !dlg.open ? `<p class="warn">${esc(ui.msg)}</p>` : ''}
       </section>
       <section>
         <h2>Surprises</h2>
@@ -1294,12 +1297,14 @@ function startHost() {
           <label style="flex:3 1 380px">Question<input id="b-fq" data-bind="c:final.q" data-re value="${esc(c.final.q)}"></label>
           <label style="flex:1 1 200px">Answer<input id="b-fa" data-bind="c:final.a" value="${esc(c.final.a)}"></label>
           <label>Seconds to answer<select data-bind="c:final.seconds" data-num>${[15, 20, 30, 45, 60, 90].map(s => `<option${c.final.seconds === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
-        </div>` : ''}
+        </div>
+        <div style="display:grid;gap:8px">${mediaRow(c.final.qm, 'qm', 'final question', 1)}${mediaRow(c.final.am, 'am', 'final answer', 1)}</div>
+        ${ui.msg && ui.mfinal ? `<p class="warn">${esc(ui.msg)}</p>` : ''}` : ''}
       </section>
       <div class="startbar">
         <button class="btn primary" data-act="lobby"${n ? '' : ' disabled'}>${g ? 'Save and go back to the lobby' : 'Open the lobby'}</button>
         <span class="${n ? '' : 'warn'}">${n ? `${n} of ${total} ${T.tiles} have a question.` : 'Write at least one question to start.'}
-          ${c.final.on && !c.final.q.trim() ? '<span class="warn">The final question is blank, so the game will skip it.</span>' : ''}</span>
+          ${c.final.on && !finalOn(c) ? '<span class="warn">The final question is blank, so the game will skip it.</span>' : ''}</span>
       </div>
     </div></main>`;
   }
@@ -1391,21 +1396,23 @@ function startHost() {
 
   function viewFinal() {
     const f = g.final, cfg = g.cfg; let mid;
+    const slot = m => m ? `<div class="mslot ${m.kind}" data-mid="${m.id}" data-kind="${m.kind}"></div>` : '';
+    const hasM = (f.stage === 'question' && cfg.final.qm) || (f.stage === 'reveal' && f.showA && cfg.final.am);
     const phoneOn = id => g.players.some(p => p.side === id), two = g.sides.length > 12 ? ' three' : g.sides.length > 6 ? ' two' : '';
     if (f.stage === 'wager') mid = `<p class="supnote">Place your wager. You can bet up to your score, or up to ${fmt(cfg.base * cfg.rows)} if you have less.</p>
       <div class="frows${two}">${g.sides.map(s => { const w = f.wagers[s.id]; return `<div class="frow" style="--c:${s.color}"><span>${esc(s.name)}</span>
         <span class="ans">${w ? 'Wager locked in' : phoneOn(s.id) ? 'Deciding…' : 'No phone: host types it in'}</span>
         <input type="password" inputmode="numeric" id="w-${s.id}" data-wager="${s.id}" placeholder="wager" aria-label="Wager for ${esc(s.name)}" value="${w && w.by === 'the host' ? w.amt : ''}"></div>`; }).join('')}</div>`;
-    else if (f.stage === 'question') mid = `<p class="q${cfg.final.q.length > 110 ? ' long' : ''}">${esc(cfg.final.q)}</p>
+    else if (f.stage === 'question') mid = `${cfg.final.q.trim() ? `<p class="q${cfg.final.q.length > 110 ? ' long' : ''}">${esc(cfg.final.q)}</p>` : ''}${slot(cfg.final.qm)}
       <div class="timer">${f.closed ? 'Time’s up' : `<span id="tleft">${f.left}</span>`}</div>
       <div class="status">${g.sides.map(s => `<span class="who" style="--c:${s.color};opacity:${f.answers[s.id] ? 1 : .35}">${esc(s.name)}${f.answers[s.id] ? ' ✓' : ''}</span>`).join('')}</div>`;
-    else mid = `<p class="q long">${esc(cfg.final.q)}</p>${f.showA ? `<p class="a"><small>Answer</small>${esc(cfg.final.a)}</p>` : ''}
+    else mid = `<p class="q long">${esc(cfg.final.q)}</p>${f.showA ? `<p class="a"><small>Answer</small>${esc(cfg.final.a)}</p>${slot(cfg.final.am)}` : ''}
       <div class="frows${two}">${f.order.map((id, i) => { const s = side(id); if (!s) return ''; const shown = i <= f.idx, done = i < f.idx, w = wagerOf(id), a = f.answers[id];
         return `<div class="frow${i === f.idx ? ' cur' : ''}" style="--c:${s.color}"><span>${esc(s.name)}</span>
           <span class="ans">${shown ? (a ? '“' + esc(a.text) + '”' : 'answers out loud') : ''}</span>
           <span class="res ${done ? (f.judged[id] ? 'up' : 'down') : ''}">${done ? (f.judged[id] ? '+' : '−') + fmt(w) : shown ? 'bet ' + fmt(w) : ''}</span></div>`; }).join('')}</div>`;
     return `<div class="clue"><div class="card"><div class="cardtop"><span>Final question: ${esc(cfg.final.cat)}</span><span class="tag">${TH().icon}</span></div>
-      <div class="cardmid">${mid}</div><div class="cardbot">${acts()}</div></div></div>`;
+      <div class="cardmid${hasM ? ' hasmedia' : ''}">${mid}</div><div class="cardbot">${acts()}</div></div></div>`;
   }
 
   function viewDone() {
@@ -1420,6 +1427,7 @@ function startHost() {
 
   if (g) { connect(); mediaRefs(g.cfg).forEach(m => mediaUrl(m.id)); }
   render();
+  Promise.all(mediaRefs(config).filter(m => m.kind === 'image').map(m => mediaUrl(m.id))).then(() => { if (!g || ui.editing) render(); });
   window.__host = { get g() { return g; }, get config() { return config; } };
 }
 
@@ -1521,7 +1529,7 @@ function startPlayer(room) {
         <button class="btn primary" data-act="pwager">${by ? 'Change the wager' : 'Lock in the wager'}</button></div>
         <p>${P.need ? P.need : by ? `Wager locked in: ${fmt(f.wager[sd.id])}, set by ${esc(by)}. You can change it until the question appears.` : 'Bet on how sure you are. Other players can’t see it.'}</p>`; }
       if (f.stage === 'question') { const by = f.answerBy[sd.id];
-        return `<div class="pq"><small>${esc(f.cat)}</small>${esc(f.q)}</div>
+        return `<div class="pq"><small>${esc(f.cat)}</small>${esc(f.q)}${f.media ? '<i>📺 Look at the big screen.</i>' : ''}</div>
         ${f.closed ? '<h1>Time’s up</h1>' : `<h1 id="tleft">${secs(P.deadline)}</h1>
         <div class="pform"><input id="pa" maxlength="90" placeholder="Your answer" autocomplete="off" aria-label="Your answer" data-enter="panswer"><button class="btn primary" data-act="panswer">Send the answer</button></div>`}
         <p>${by ? `Answer sent by ${esc(by)}.${f.closed ? '' : ' You can change it until time runs out.'}` : f.closed ? 'No answer was sent.' : 'Whatever is in the box when time runs out gets sent.'}</p>`; }
@@ -1565,7 +1573,7 @@ function startRemote(code) {
         ${Array.from({ length: b.rows }, (_, r) => b.cats.map((_, i) => `<button class="btn small" data-act="ract" data-do="pick" data-c="${i}" data-r="${r}"${b.open.includes(i + '-' + r) ? '' : ' disabled'}>${b.base * (r + 1)}</button>`).join('')).join('')}</div>`;
       if (c) mid = `<div class="pq"><small>${esc(c.cat)} for ${fmt(c.value)}</small>${esc(c.q)}${c.media ? '<i>📺 This one has a file on the big screen.</i>' : ''}${c.hint ? `<i>Hint: ${esc(c.hint)}</i>` : ''}</div>
         <div class="ansbox"><small>Answer</small>${esc(c.a)}</div>${c.note ? `<p>${esc(c.note)}</p>` : ''}${c.who ? `<p>${esc(c.who)} is answering.${c.left != null ? ` About ${c.left} seconds left.` : ''}</p>` : ''}`;
-      if (f) mid = `<div class="pq"><small>Final: ${esc(f.cat)}</small>${esc(f.q)}</div><div class="ansbox"><small>Answer</small>${esc(f.a)}</div>
+      if (f) mid = `<div class="pq"><small>Final: ${esc(f.cat)}</small>${esc(f.q)}${f.media ? '<i>📺 This one has a file on the big screen.</i>' : ''}</div><div class="ansbox"><small>Answer</small>${esc(f.a)}</div>
         ${f.cur ? `<p>${esc(f.cur.name)} bet ${fmt(f.cur.wager)} and answered: ${f.cur.answer ? '“' + esc(f.cur.answer) + '”' : 'out loud'}</p>` : ''}`;
       if (s.phase === 'first') mid = '<h1>Who goes first?</h1>';
       h = `<div class="phead" style="--c:var(--gold)"><div><strong>Host remote</strong><small>Room ${esc(s.room)}</small></div>
